@@ -1937,6 +1937,39 @@ html.wv-an #hero { display: none; }
 }
 </style>
 <script>document.documentElement.className+=Date.now()<Date.parse("2026-12-25T00:00:00+01:00")?" wv-an":""</script>
+<style id="wl-css">
+.wl{--wg:#c6a56d;--wgh:#ecd8a5;--wc:#eee8d8;background:radial-gradient(ellipse at 15% 0,#2d4a3566,transparent 55%),#11271e;color:var(--wc);padding:clamp(70px,9vw,120px) max(6%,16px) clamp(60px,8vw,100px);font-family:'Jost',sans-serif}
+.wl a{text-decoration:none;color:inherit}
+.wl-kopf{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.wl-foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid #e3d1a155;box-shadow:0 0 0 8px #0b1d1680,0 0 0 9px #c6a56d55,0 30px 70px #0008}
+.wl-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--wg);margin:0 0 18px}
+.wl-text h2{font:400 clamp(32px,4.2vw,52px)/1.08 'Cormorant Garamond',Georgia,serif;margin:0 0 18px;color:var(--wc)}
+.wl-text h2 em{color:var(--wg)}
+.wl-wer{font:italic 400 22px/1.5 'Cormorant Garamond',Georgia,serif;color:#dde5d8;margin:0 0 14px;max-width:560px}
+.wl-link{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wgh)!important;border-bottom:1px solid #c6a56d88;padding:6px 0}
+.wl-zwischen{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--wg);margin:64px auto 18px;text-align:center;max-width:1120px}
+.wl-gratis{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wl-g{display:flex;flex-direction:column;gap:8px;padding:28px 30px;border:1px solid #c6a56d66;background:radial-gradient(ellipse at 20% 0,#c6a56d22,transparent 60%),#0b1d16b3;transition:border-color .3s,transform .3s}
+.wl-g:hover{border-color:var(--wg);transform:translateY(-3px)}
+.wl-z{font-size:24px;color:var(--wg)}
+.wl-g strong{font:400 32px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--wc)}
+.wl-gt{font-size:13.5px;line-height:1.75;color:#cdd7c8}
+.wl-g em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--wg);margin-top:6px}
+.wl-kacheln{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wl-k{display:flex;flex-direction:column;border:1px solid #c6a56d44;background:#0b1d16b3;transition:border-color .3s,transform .3s}
+.wl-k:hover{border-color:var(--wg);transform:translateY(-3px)}
+.wl-k--hervor{border-color:#c6a56dbb;box-shadow:0 0 50px #c6a56d26}
+.wl-bild{display:block;aspect-ratio:1;overflow:hidden;background:#0b1d16}
+.wl-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.wl-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--wg);padding:16px 18px 0}
+.wl-k strong{font:400 25px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--wc);padding:6px 18px 0}
+.wl-kt{font-size:13px;line-height:1.7;color:#cdd7c8;padding:8px 18px 0;flex:1}
+.wl-preis{font:500 20px 'Cormorant Garamond',Georgia,serif;color:var(--wgh);padding:12px 18px 0}
+.wl-knopf{margin:14px 18px 20px;padding:11px 14px;border:1px solid var(--wg);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--wc)}
+.wl-k--hervor .wl-knopf{background:linear-gradient(135deg,#f0e0b3,#c6a56d);color:#11271e;border-color:transparent}
+@media (max-width:900px){.wl-kacheln{grid-template-columns:1fr 1fr}}
+@media (max-width:650px){.wl-kopf{grid-template-columns:1fr}.wl-foto{max-width:300px;margin:0 auto}.wl-text{text-align:center}.wl-gratis{grid-template-columns:1fr}.wl-kacheln{gap:12px}.wl-k strong{font-size:21px}.wl-kt{font-size:12.5px}}
+</style>
 </head>
 <body>
 
@@ -2160,6 +2193,31 @@ html.wv-an #hero { display: none; }
  <div class="scroll-ind"><div class="scroll-ind__line"></div></div>
  </section>
 
+
+ <!-- ══════════ LISSI UND ANGEBOTE ══════════ -->
+ <section id="lissi-angebote" class="wl" aria-labelledby="wl-titel">
+ <div class="wl-kopf">
+ <img class="wl-foto" src="assets/lissi-regen.jpg" width="720" height="900" alt="Lissi lachend im Regen im Wald, mit grüner Kapuze und Brille" loading="lazy">
+ <div class="wl-text">
+ <p class="wl-eyebrow">Lissi · Waldmomente</p>
+ <h2 id="wl-titel">Ich bin Lissi und ich bringe den Wald zu dir.<br><em>Auch wenn du gerade am Schreibtisch sitzt.</em></h2>
+ <p class="wl-wer">Konditormeisterin. Mutter. Zertifiziert in Waldbaden und Naturtherapie. Und jemand, der den Wald braucht wie andere ihren Kaffee.</p>
+ <a class="wl-link" href="#about">Mehr über mich</a>
+ </div>
+ </div>
+ <p class="wl-zwischen">Zum sofort Ausprobieren · kostenlos</p>
+ <div class="wl-gratis">
+ <a class="wl-g" href="#spielwiese"><span class="wl-z" aria-hidden="true">♫</span><strong>Hör in den Wald.</strong><span class="wl-gt">Tippe auf Vögel, Wind oder Regen und mische dir deine eigene Stille.</span><em>Reinhören</em></a>
+ <a class="wl-g" href="waldtyp.html"><span class="wl-z" aria-hidden="true">✦</span><strong>Welcher Waldtyp bist du?</strong><span class="wl-gt">Acht Fragen, zwei Minuten. Am Ende bekommst du einen Auftrag für deinen nächsten Spaziergang.</span><em>Test starten</em></a>
+ </div>
+ <p class="wl-zwischen">Digitales Waldbaden</p>
+ <div class="wl-kacheln">
+ <a class="wl-k wl-k--hervor" href="#waldrauhnaechte"><span class="wl-bild"><img src="assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="wl-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="wl-kt">Zwölf Nächte, zwölf Monate, dein Jahresrückblick. Mit Petras Räucherkunde.</span><span class="wl-preis">ab 24,90 €</span><span class="wl-knopf">Ansehen</span></a>
+ <a class="wl-k" href="#spur"><span class="wl-bild"><img src="waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="wl-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="wl-kt">Zwölf Beobachtungsaufgaben für deinen nächsten Waldspaziergang.</span><span class="wl-preis">7,90 €</span><span class="wl-knopf">Ansehen</span></a>
+ <a class="wl-k" href="#workbook"><span class="wl-bild"><img src="waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="wl-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="wl-kt">Du musst nicht alles tragen. 36 Seiten für deine Pause, digital ausfüllbar.</span><span class="wl-preis">24,90 €</span><span class="wl-knopf">Ansehen</span></a>
+ <a class="wl-k" href="#waldkalender"><span class="wl-bild"><img src="assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="wl-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="wl-kt">Ein Jahr Wald, jeden Monat ein großes Waldfoto. DIN A3.</span><span class="wl-preis">24,90 € inkl. Versand</span><span class="wl-knopf">Ansehen</span></a>
+ </div>
+ </section>
 
  <!-- ══════════ WALDRAUHNÄCHTE ══════════ -->
  <section id="waldrauhnaechte" aria-label="Waldrauhnächte, das Begleitbuch">
@@ -3324,7 +3382,7 @@ a:hover > .pf--auf { transform: rotate(180deg) translateY(4px); }
  <section id="about" aria-label="Über mich">
  <div class="about__inner">
  <div class="about__photo reveal">
- <img src="lissi.jpeg" alt="Elisabeth Müller" loading="lazy">
+ <img src="assets/lissi-regen.jpg" alt="Elisabeth Müller, lachend im Regen im Wald" loading="lazy">
  </div>
  <div>
  <span class="eyebrow">Über mich</span>
