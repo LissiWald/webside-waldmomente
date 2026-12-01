@@ -1969,6 +1969,28 @@ html.wv-an #hero { display: none; }
 .wl-k--hervor .wl-knopf{background:linear-gradient(135deg,#f0e0b3,#c6a56d);color:#11271e;border-color:transparent}
 .wvh-wer{font:italic 400 20px/1.4 'Cormorant Garamond',Georgia,serif;color:#e9e1cb;margin:0 auto 16px;max-width:460px}
 @media (max-width:650px){.wvh-wer{font-size:18px}}
+
+section[data-wl-detail]{display:none}
+section[data-wl-detail].wl-offen{display:block}
+#produkte,#waldtyp-einstieg{display:none!important}
+.wl-zu{display:flex;justify-content:center;padding:18px 16px;background:#11271e}
+.wl-zu button{font:500 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ecd8a5;background:none;border:1px solid #c6a56d88;padding:12px 22px;cursor:pointer}
+.wl-k.wl-aktiv{border-color:#ecd8a5;box-shadow:0 0 40px #c6a56d40}
+.wl-angebot-kopf{text-align:center;max-width:720px;margin:72px auto 26px}
+.wl-angebot-kopf h3{font:400 clamp(30px,4vw,46px)/1.1 'Cormorant Garamond',Georgia,serif;color:#eee8d8;margin:0 0 10px}
+.wl-angebot-kopf p:last-child{font-size:13px;color:#aeb9a9;margin:0}
+.wl-g{position:relative;overflow:hidden;min-height:250px;justify-content:flex-end;border-color:#c6a56d88}
+.wl-gbild{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.7) brightness(.55);transition:transform 1.2s ease}
+.wl-g:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b1d1622 0%,#0b1d16cc 70%,#0b1d16f2 100%)}
+.wl-g>*:not(.wl-gbild){position:relative;z-index:1}
+.wl-g:hover .wl-gbild{transform:scale(1.06)}
+.wl-g strong{font-size:36px}
+.wl-wellen{display:flex;align-items:flex-end;gap:5px;height:30px;margin-bottom:6px}
+.wl-wellen i{display:block;width:4px;background:#ecd8a5;border-radius:2px;animation:wlWelle 1.4s ease-in-out infinite}
+.wl-wellen i:nth-child(1){height:40%;animation-delay:0s}.wl-wellen i:nth-child(2){height:80%;animation-delay:.2s}.wl-wellen i:nth-child(3){height:55%;animation-delay:.4s}.wl-wellen i:nth-child(4){height:95%;animation-delay:.1s}.wl-wellen i:nth-child(5){height:45%;animation-delay:.3s}
+@keyframes wlWelle{0%,100%{transform:scaleY(.45);transform-origin:bottom}50%{transform:scaleY(1);transform-origin:bottom}}
+.wvh-wer b{font-weight:500;color:#ecd8a5;font-style:normal;display:block;font-size:.8em;letter-spacing:.18em;text-transform:uppercase;font-family:'Jost',sans-serif;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.wl-wellen i{animation:none}}
 @media (max-width:900px){.wl-kacheln{grid-template-columns:1fr 1fr}}
 @media (max-width:650px){.wl-kopf{grid-template-columns:1fr}.wl-foto{max-width:300px;margin:0 auto}.wl-text{text-align:center}.wl-gratis{grid-template-columns:1fr}.wl-kacheln{gap:12px}.wl-k strong{font-size:21px}.wl-kt{font-size:12.5px}}
 </style>
@@ -1995,7 +2017,7 @@ html.wv-an #hero { display: none; }
  <li><a href="waldverbunden/" class="nav__link">Adventskalender</a></li>
  <li><a href="#about" class="nav__link" data-sec="about">Über mich</a></li>
  <li><a href="#why" class="nav__link" data-sec="why">Waldbaden</a></li>
- <li><a href="#produkte" class="nav__link" data-sec="produkte">Produkte</a></li>
+ <li><a href="#lissi-angebote" class="nav__link" data-sec="produkte">Produkte</a></li>
  <li><a href="#contact" class="nav__link" data-sec="contact">Kontakt</a></li>
  </ul>
  <button class="nav__burger" id="nav-burger" aria-label="Menü öffnen">
@@ -2020,7 +2042,7 @@ html.wv-an #hero { display: none; }
 <div class="wvh-tuer">
 <span class="wvh-bogenstern" aria-hidden="true">✦</span>
 <svg class="wvh-schloss" id="wvh-schloss" viewBox="0 0 40 52" width="34" height="44" aria-hidden="true" focusable="false"><path d="M9 22v-6a11 11 0 0 1 22 0v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="4.5" y="22" width="31" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="32.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 35.7v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-<p class="wvh-wer">Waldmomente: Waldbaden, Geschichten und kleine Aufgaben für draußen.</p>
+<p class="wvh-wer"><b>Willkommen bei Waldmomente.</b> Hier findest du Waldbaden zum Mitnehmen: Geschichten aus dem Wald, kleine Aufgaben für draußen und Begleiter zum Herunterladen.</p>
 <p class="wvh-eyebrow">DER WALDMOMENTE ADVENTSKALENDER 2026</p>
 <h1 id="wvh-titel"><span class="vw-wald">Wald</span><span class="vw-gold">verbunden.</span></h1>
 <div class="wvh-linie" aria-hidden="true"><i></i><b>✧</b><i></i></div>
@@ -2204,26 +2226,25 @@ html.wv-an #hero { display: none; }
  <div class="wl-text">
  <p class="wl-eyebrow">Lissi · Waldmomente</p>
  <h2 id="wl-titel">Ich bin Lissi und ich bringe den Wald zu dir.<br><em>Auch wenn du gerade am Schreibtisch sitzt.</em></h2>
- <p class="wl-wer">Konditormeisterin. Mutter. Zertifiziert in Waldbaden und Naturtherapie. Und jemand, der den Wald braucht wie andere ihren Kaffee.</p>
+ <p class="wl-wer">Konditormeisterin. Mutter. Und jemand, der den Wald braucht wie andere ihren Kaffee.</p>
  <a class="wl-link" href="#about">Mehr über mich</a>
  </div>
  </div>
  <p class="wl-zwischen">Zum sofort Ausprobieren · kostenlos</p>
  <div class="wl-gratis">
- <a class="wl-g" href="waldtyp.html"><span class="wl-z" aria-hidden="true">✦</span><strong>Welcher Waldtyp bist du?</strong><span class="wl-gt">Acht Fragen, zwei Minuten. Am Ende bekommst du einen Auftrag für deinen nächsten Spaziergang.</span><em>Test starten</em></a>
- <a class="wl-g" href="#spielwiese"><span class="wl-z" aria-hidden="true">♫</span><strong>Hör in den Wald.</strong><span class="wl-gt">Tippe auf Vögel, Wind oder Regen und mische dir deine eigene Stille.</span><em>Reinhören</em></a>
+ <a class="wl-g wl-g--klang" href="#spielwiese"><span class="wl-gbild" style="background-image:url('tropfen.jpeg')"></span><span class="wl-wellen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>Hör in den Wald.</strong><span class="wl-gt">Tippe auf Vögel, Wind oder Regen und mische dir deine eigene Stille.</span><em>Reinhören</em></a>
+ <a class="wl-g wl-g--typ" href="waldtyp.html"><span class="wl-gbild" style="background-image:url('golden.jpeg')"></span><span class="wl-z" aria-hidden="true">✦</span><strong>Welcher Waldtyp bist du?</strong><span class="wl-gt">Acht Fragen, zwei Minuten. Am Ende bekommst du einen Auftrag für deinen nächsten Spaziergang.</span><em>Test starten</em></a>
  </div>
- <p class="wl-zwischen">Digitales Waldbaden</p>
+ <div class="wl-angebot-kopf"><p class="wl-eyebrow">Digitale Waldmomente</p><h3>Was du von mir mitnehmen kannst.</h3><p>Tippe auf eine Kachel, dann erfährst du mehr.</p></div>
  <div class="wl-kacheln">
- <a class="wl-k wl-k--hervor" href="#waldrauhnaechte"><span class="wl-bild"><img src="assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="wl-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="wl-kt">Zwölf Nächte, zwölf Monate, dein Jahresrückblick. Mit Petras Räucherkunde.</span><span class="wl-preis">ab 24,90 €</span><span class="wl-knopf">Ansehen</span></a>
- <a class="wl-k" href="#spur"><span class="wl-bild"><img src="waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="wl-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="wl-kt">Zwölf Beobachtungsaufgaben für deinen nächsten Waldspaziergang.</span><span class="wl-preis">7,90 €</span><span class="wl-knopf">Ansehen</span></a>
- <a class="wl-k" href="#workbook"><span class="wl-bild"><img src="waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="wl-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="wl-kt">Du musst nicht alles tragen. 36 Seiten für deine Pause, digital ausfüllbar.</span><span class="wl-preis">24,90 €</span><span class="wl-knopf">Ansehen</span></a>
- <a class="wl-k" href="#waldkalender"><span class="wl-bild"><img src="assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="wl-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="wl-kt">Ein Jahr Wald, jeden Monat ein großes Waldfoto. DIN A3.</span><span class="wl-preis">24,90 € inkl. Versand</span><span class="wl-knopf">Ansehen</span></a>
+ <a class="wl-k wl-k--hervor" href="#waldrauhnaechte" data-detail="waldrauhnaechte"><span class="wl-bild"><img src="assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="wl-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="wl-kt">Zwölf Nächte, zwölf Monate, dein Jahresrückblick. Mit Petras Räucherkunde.</span><span class="wl-preis">ab 24,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
+ <a class="wl-k" href="#spur" data-detail="spur"><span class="wl-bild"><img src="waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="wl-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="wl-kt">Zwölf Beobachtungsaufgaben für deinen nächsten Waldspaziergang.</span><span class="wl-preis">7,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
+ <a class="wl-k" href="#workbook" data-detail="workbook"><span class="wl-bild"><img src="waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="wl-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="wl-kt">Du musst nicht alles tragen. 36 Seiten für deine Pause, digital ausfüllbar.</span><span class="wl-preis">24,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
+ <a class="wl-k" href="#waldkalender" data-detail="waldkalender"><span class="wl-bild"><img src="assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="wl-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="wl-kt">Ein Jahr Wald, jeden Monat ein großes Waldfoto. DIN A3.</span><span class="wl-preis">24,90 € inkl. Versand</span><span class="wl-knopf">Mehr erfahren</span></a>
  </div>
  </section>
 
- <!-- ══════════ WALDRAUHNÄCHTE ══════════ -->
- <section id="waldrauhnaechte" aria-label="Waldrauhnächte, das Begleitbuch">
+ <section id="waldrauhnaechte" data-wl-detail aria-label="Waldrauhnächte, das Begleitbuch">
  <div class="rn__schimmer" aria-hidden="true"></div>
 
  <!-- Kopf: das Buch und der Einstieg -->
@@ -2395,6 +2416,147 @@ html.wv-an #hero { display: none; }
  </div>
 
  </section>
+
+ <section id="waldkalender" data-wl-detail aria-label="Waldkalender 2027">
+ <div class="kal__inner">
+ <div class="kal__bild reveal">
+ <picture>
+ <source srcset="assets/waldkalender-2027.webp" type="image/webp">
+ <img src="assets/waldkalender-2027.jpg" width="1020" height="720"
+ alt="Der Waldkalender 2027 an der Wand, daneben ein Monatsblatt und die Seite mit besonderen Tagen und Mondphasen"
+ loading="eager">
+ </picture>
+ </div>
+
+ <div class="kal__text">
+ <span class="kal__kicker reveal">Neu · jetzt lieferbar</span>
+ <h2 class="kal__title reveal d1">Ein Stück Wald<br>für deine Wand.</h2>
+ <p class="kal__unter reveal d1">Wald statt WLAN · Der Waldkalender 2027</p>
+ <p class="kal__lead reveal d2">Du gehst denselben Weg wie letzte Woche. Er sieht aus wie ein anderer.</p>
+ <p class="kal__absatz reveal d2">Draußen verändert sich dauernd was. Du merkst es nur, wenn dir jemand sagt, wo du hinschauen sollst.</p>
+ <p class="kal__absatz reveal d2">Dafür habe ich diesen Kalender gemacht. Erst für meine eigene Wand. Dann wollten ihn meine Familie und meine Kolleginnen auch.</p>
+
+ <div class="kal__preis reveal d3">24,90 €</div>
+ <p class="kal__versand reveal d3">inklusive Versand innerhalb Deutschlands</p>
+ <a href="https://payhip.com/b/yvrGW" class="kal__knopf reveal d3" target="_blank" rel="noopener">
+ <span>Jetzt kaufen</span>
+ </a>
+ </div>
+ </div>
+
+ <div class="kal__mehr">
+ <div class="kal__spalte reveal">
+ <h3>Was jeden Monat auf dich wartet</h3>
+ <p>Ein großes Waldfoto. Echte Bilder aus dem Wald, kein Stockfoto, keine KI.</p>
+ <p>Darunter stehen zwei kurze Texte. Einer erzählt, was draußen gerade los ist. Der andere zeigt dir ein Detail, an dem du sonst vorbeiläufst. Im Oktober zum Beispiel: Pilze sind enger mit dir verwandt als mit jeder Pflanze im Wald. Das erklärt einiges.</p>
+ <p>Dazu kommen eine alte Bauernregel, die Mondphasen und die besonderen Tage im Monat: alle Feiertage in Deutschland, Sternschnuppennächte, alte Bräuche und Welttage.</p>
+ </div>
+
+ <div class="kal__spalte reveal d1">
+ <h3>Für wen er ist</h3>
+ <p>Für dich, wenn du gern rausgehst und wissen willst, was du da siehst. Oder für jemanden, der im Wald ständig stehen bleibt und sich bückt.</p>
+ <p>Er ist nicht für dich, wenn du einen Planer suchst, in den du viele Termine schreiben kannst. Dafür ist er nicht gemacht.</p>
+
+ <h3 class="kal__h3-zweit">Die Daten</h3>
+ <ul class="kal__daten">
+ <li>DIN A3 hoch, 29,7 × 42 cm</li>
+ <li>13 Blätter: Titel und zwölf Monate</li>
+ <li>Mattes Papier, 170 g</li>
+ <li>Silberne Spirale mit Aufhänger</li>
+ </ul>
+ </div>
+ </div>
+
+ <p class="kal__schluss reveal">Mit diesem Kalender ist es wie mit Pfifferlingen. Es gibt nicht viele. Und wer eine Stelle kennt, erzählt es nicht jedem.</p>
+ </section>
+
+ <section id="spur" data-wl-detail aria-label="Waldmomente auf der Spur">
+ <div class="spur__inner">
+ <span class="spur__kicker reveal">Zwölf Aufgaben · Sofort draußen</span>
+ <h2 class="spur__title reveal">Waldmomente<br>auf der Spur</h2>
+
+ <div class="spur__body reveal d1">
+ <p><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream);">Schon mitten im Wald. Gedanklich noch beim Einkauf.</em></p>
+ <p>Du bist draußen. Trotzdem gehst du im Kopf durch, was heute noch alles ansteht.</p>
+
+ <strong>Was das ist</strong>
+ <p>Ein PDF mit zwölf konkreten Beobachtungsaufgaben für unterwegs. Rinde genauer ansehen, Knospen entdecken, Geräuschen folgen.</p>
+
+ <strong>So geht's</strong>
+ <p>Aufs Handy laden oder ausdrucken. Eine Aufgabe auswählen und losgehen. Allein, zu zweit oder mit der Familie.</p>
+ <p>Für deine nächste Runde. Auch auf dem Weg, den du längst zu kennen glaubst.</p>
+ </div>
+
+ <div class="spur__price reveal d2">7,90 €</div>
+ <div class="reveal d2" style="text-align:center;">
+ <a href="https://payhip.com/b/nNLAI" class="btn btn--cream" target="_blank" rel="noopener" style="display:inline-block;">
+ <span>Jetzt kaufen</span>
+ </a>
+ </div>
+ <span class="spur__note reveal d3">Einmalig · Kein Abo · Sofort-Download</span>
+ </div>
+ </section>
+
+ <section id="workbook" data-wl-detail aria-label="Waldmomente Workbook">
+ <div class="workbook__inner">
+ <span class="workbook__kicker reveal">36 Seiten · 10 Kapitel</span>
+ <h2 class="workbook__title reveal">Waldmomente<br>Workbook</h2>
+
+ <div class="workbook__body reveal d1">
+ <p><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream);">Du musst nicht alles tragen.</em></p>
+ <p>Alle fragen dich. Du denkst dran. Und selbst deine Pause muss noch organisiert werden.</p>
+
+ <strong>Was das ist</strong>
+ <p>36 Seiten mit konkreten Fragen, Schreibseiten und zehn Waldimpulsen. Du machst sichtbar, was du täglich übernimmst, vom Mitdenken bis zum Erledigen.</p>
+
+ <strong>Was du damit anfängst</strong>
+ <p>Eine Aufgabe wirklich abgeben. Vor dem nächsten Ja kurz überlegen. Eine Pause verabreden, die im Kalender steht.</p>
+ <p>63 ausfüllbare Textfelder. In einem PDF-Programm mit Formularfunktion ausfüllen und speichern oder einzelne Schreibseiten ausdrucken.</p>
+ <p>Für Menschen, bei denen viel zusammenläuft. Auch dann, wenn niemand sieht, wie viel.</p>
+ </div>
+
+ <div class="workbook__price reveal d2">24,90 €</div>
+ <div class="reveal d2" style="text-align:center;">
+ <a href="https://payhip.com/b/YavhW" class="btn btn--cream" target="_blank" rel="noopener" style="display:inline-block;">
+ <span>Jetzt kaufen</span>
+ </a>
+ </div>
+ <span class="workbook__note reveal d3">Einmalig · Kein Abo · Sofort-Download</span>
+ </div>
+ </section>
+
+ <section id="walk" aria-label="Waldspaziergang">
+ <div class="nebel nb-sand"></div>
+ <div class="scene" data-scene>
+ <div class="scene__bg" style="background-image:url('weg.jpeg')"></div>
+ <div class="scene__ov"></div>
+ <span class="scene__word">Ankommen.</span>
+ </div>
+ <div class="scene" data-scene>
+ <div class="scene__bg" style="background-image:url('pilz.jpeg')"></div>
+ <div class="scene__ov"></div>
+ <span class="scene__word">Erden.</span>
+ </div>
+ <div class="scene" data-scene>
+ <div class="scene__bg" style="background-image:url('tropfen.jpeg')"></div>
+ <div class="scene__ov"></div>
+ <span class="scene__word">Atmen.</span>
+ </div>
+ <div class="scene" data-scene>
+ <div class="scene__bg" style="background-image:url('dorn.jpeg')"></div>
+ <div class="scene__ov"></div>
+ <span class="scene__word">Spüren.</span>
+ </div>
+ <div class="scene" data-scene>
+ <div class="scene__bg" style="background-image:url('blaetter.jpeg')"></div>
+ <div class="scene__ov"></div>
+ <span class="scene__word">Loslassen.</span>
+ </div>
+ <div class="nebel nb-dark-r"></div>
+ </section>
+
+ <!-- ══════════ WALDRAUHNÄCHTE ══════════ -->
+ 
 
  <script>
  /* Die beiden Payhip-Adressen fuer die Waldrauhnaechte.
@@ -2953,58 +3115,7 @@ html.wv-an #hero { display: none; }
  <span class="gold-sep"></span>
 
  <!-- ══════════ WALDKALENDER 2027 ══════════ -->
- <section id="waldkalender" aria-label="Waldkalender 2027">
- <div class="kal__inner">
- <div class="kal__bild reveal">
- <picture>
- <source srcset="assets/waldkalender-2027.webp" type="image/webp">
- <img src="assets/waldkalender-2027.jpg" width="1020" height="720"
- alt="Der Waldkalender 2027 an der Wand, daneben ein Monatsblatt und die Seite mit besonderen Tagen und Mondphasen"
- loading="eager">
- </picture>
- </div>
-
- <div class="kal__text">
- <span class="kal__kicker reveal">Neu · jetzt lieferbar</span>
- <h2 class="kal__title reveal d1">Ein Stück Wald<br>für deine Wand.</h2>
- <p class="kal__unter reveal d1">Wald statt WLAN · Der Waldkalender 2027</p>
- <p class="kal__lead reveal d2">Du gehst denselben Weg wie letzte Woche. Er sieht aus wie ein anderer.</p>
- <p class="kal__absatz reveal d2">Draußen verändert sich dauernd was. Du merkst es nur, wenn dir jemand sagt, wo du hinschauen sollst.</p>
- <p class="kal__absatz reveal d2">Dafür habe ich diesen Kalender gemacht. Erst für meine eigene Wand. Dann wollten ihn meine Familie und meine Kolleginnen auch.</p>
-
- <div class="kal__preis reveal d3">24,90 €</div>
- <p class="kal__versand reveal d3">inklusive Versand innerhalb Deutschlands</p>
- <a href="https://payhip.com/b/yvrGW" class="kal__knopf reveal d3" target="_blank" rel="noopener">
- <span>Jetzt kaufen</span>
- </a>
- </div>
- </div>
-
- <div class="kal__mehr">
- <div class="kal__spalte reveal">
- <h3>Was jeden Monat auf dich wartet</h3>
- <p>Ein großes Waldfoto. Echte Bilder aus dem Wald, kein Stockfoto, keine KI.</p>
- <p>Darunter stehen zwei kurze Texte. Einer erzählt, was draußen gerade los ist. Der andere zeigt dir ein Detail, an dem du sonst vorbeiläufst. Im Oktober zum Beispiel: Pilze sind enger mit dir verwandt als mit jeder Pflanze im Wald. Das erklärt einiges.</p>
- <p>Dazu kommen eine alte Bauernregel, die Mondphasen und die besonderen Tage im Monat: alle Feiertage in Deutschland, Sternschnuppennächte, alte Bräuche und Welttage.</p>
- </div>
-
- <div class="kal__spalte reveal d1">
- <h3>Für wen er ist</h3>
- <p>Für dich, wenn du gern rausgehst und wissen willst, was du da siehst. Oder für jemanden, der im Wald ständig stehen bleibt und sich bückt.</p>
- <p>Er ist nicht für dich, wenn du einen Planer suchst, in den du viele Termine schreiben kannst. Dafür ist er nicht gemacht.</p>
-
- <h3 class="kal__h3-zweit">Die Daten</h3>
- <ul class="kal__daten">
- <li>DIN A3 hoch, 29,7 × 42 cm</li>
- <li>13 Blätter: Titel und zwölf Monate</li>
- <li>Mattes Papier, 170 g</li>
- <li>Silberne Spirale mit Aufhänger</li>
- </ul>
- </div>
- </div>
-
- <p class="kal__schluss reveal">Mit diesem Kalender ist es wie mit Pfifferlingen. Es gibt nicht viele. Und wer eine Stelle kennt, erzählt es nicht jedem.</p>
- </section>
+ 
 
  <span class="gold-sep"></span>
 
@@ -3585,99 +3696,20 @@ a:hover > .pf--auf { transform: rotate(180deg) translateY(4px); }
  <span class="gold-sep"></span>
 
  <!-- ══════════ WALDSPAZIERGANG ══════════ -->
- <section id="walk" aria-label="Waldspaziergang">
- <div class="nebel nb-sand"></div>
- <div class="scene" data-scene>
- <div class="scene__bg" style="background-image:url('weg.jpeg')"></div>
- <div class="scene__ov"></div>
- <span class="scene__word">Ankommen.</span>
- </div>
- <div class="scene" data-scene>
- <div class="scene__bg" style="background-image:url('pilz.jpeg')"></div>
- <div class="scene__ov"></div>
- <span class="scene__word">Erden.</span>
- </div>
- <div class="scene" data-scene>
- <div class="scene__bg" style="background-image:url('tropfen.jpeg')"></div>
- <div class="scene__ov"></div>
- <span class="scene__word">Atmen.</span>
- </div>
- <div class="scene" data-scene>
- <div class="scene__bg" style="background-image:url('dorn.jpeg')"></div>
- <div class="scene__ov"></div>
- <span class="scene__word">Spüren.</span>
- </div>
- <div class="scene" data-scene>
- <div class="scene__bg" style="background-image:url('blaetter.jpeg')"></div>
- <div class="scene__ov"></div>
- <span class="scene__word">Loslassen.</span>
- </div>
- <div class="nebel nb-dark-r"></div>
- </section>
+ 
 
 
  <span class="gold-sep"></span>
 
  <!-- ══════════ GUTE NACHT GESCHICHTEN ══════════ -->
  <!-- ══════════ SPUR ══════════ -->
- <section id="spur" aria-label="Waldmomente auf der Spur">
- <div class="spur__inner">
- <span class="spur__kicker reveal">Zwölf Aufgaben · Sofort draußen</span>
- <h2 class="spur__title reveal">Waldmomente<br>auf der Spur</h2>
-
- <div class="spur__body reveal d1">
- <p><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream);">Schon mitten im Wald. Gedanklich noch beim Einkauf.</em></p>
- <p>Du bist draußen. Trotzdem gehst du im Kopf durch, was heute noch alles ansteht.</p>
-
- <strong>Was das ist</strong>
- <p>Ein PDF mit zwölf konkreten Beobachtungsaufgaben für unterwegs. Rinde genauer ansehen, Knospen entdecken, Geräuschen folgen.</p>
-
- <strong>So geht's</strong>
- <p>Aufs Handy laden oder ausdrucken. Eine Aufgabe auswählen und losgehen. Allein, zu zweit oder mit der Familie.</p>
- <p>Für deine nächste Runde. Auch auf dem Weg, den du längst zu kennen glaubst.</p>
- </div>
-
- <div class="spur__price reveal d2">7,90 €</div>
- <div class="reveal d2" style="text-align:center;">
- <a href="https://payhip.com/b/nNLAI" class="btn btn--cream" target="_blank" rel="noopener" style="display:inline-block;">
- <span>Jetzt kaufen</span>
- </a>
- </div>
- <span class="spur__note reveal d3">Einmalig · Kein Abo · Sofort-Download</span>
- </div>
- </section>
+ 
 
 
  <span class="gold-sep"></span>
 
  <!-- ══════════ WORKBOOK ══════════ -->
- <section id="workbook" aria-label="Waldmomente Workbook">
- <div class="workbook__inner">
- <span class="workbook__kicker reveal">36 Seiten · 10 Kapitel</span>
- <h2 class="workbook__title reveal">Waldmomente<br>Workbook</h2>
-
- <div class="workbook__body reveal d1">
- <p><em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream);">Du musst nicht alles tragen.</em></p>
- <p>Alle fragen dich. Du denkst dran. Und selbst deine Pause muss noch organisiert werden.</p>
-
- <strong>Was das ist</strong>
- <p>36 Seiten mit konkreten Fragen, Schreibseiten und zehn Waldimpulsen. Du machst sichtbar, was du täglich übernimmst, vom Mitdenken bis zum Erledigen.</p>
-
- <strong>Was du damit anfängst</strong>
- <p>Eine Aufgabe wirklich abgeben. Vor dem nächsten Ja kurz überlegen. Eine Pause verabreden, die im Kalender steht.</p>
- <p>63 ausfüllbare Textfelder. In einem PDF-Programm mit Formularfunktion ausfüllen und speichern oder einzelne Schreibseiten ausdrucken.</p>
- <p>Für Menschen, bei denen viel zusammenläuft. Auch dann, wenn niemand sieht, wie viel.</p>
- </div>
-
- <div class="workbook__price reveal d2">24,90 €</div>
- <div class="reveal d2" style="text-align:center;">
- <a href="https://payhip.com/b/YavhW" class="btn btn--cream" target="_blank" rel="noopener" style="display:inline-block;">
- <span>Jetzt kaufen</span>
- </a>
- </div>
- <span class="workbook__note reveal d3">Einmalig · Kein Abo · Sofort-Download</span>
- </div>
- </section>
+ 
 
 
  <span class="gold-sep"></span>
@@ -4395,5 +4427,40 @@ a:hover > .pf--auf { transform: rotate(180deg) translateY(4px); }
   var href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(zeilen.join('\r\n') + '\r\n');
   Array.prototype.forEach.call(document.querySelectorAll('[data-ics]'), function (a) { a.setAttribute('href', href); });
 })();
-</script></body>
+</script><script>
+(function(){
+  var details=[].slice.call(document.querySelectorAll('section[data-wl-detail]'));
+  if(!details.length) return;
+  details.forEach(function(d){
+    var z=document.createElement('div'); z.className='wl-zu';
+    z.innerHTML='<button type="button">Zurück zu den Angeboten</button>';
+    z.querySelector('button').addEventListener('click',function(){ schliessen(); var k=document.getElementById('lissi-angebote'); if(k) k.scrollIntoView({behavior:'smooth'}); });
+    d.appendChild(z);
+  });
+  function schliessen(){ details.forEach(function(d){d.classList.remove('wl-offen');}); [].forEach.call(document.querySelectorAll('.wl-k.wl-aktiv'),function(k){k.classList.remove('wl-aktiv');}); }
+  function oeffnen(sek,ziel){
+    schliessen(); sek.classList.add('wl-offen');
+    [].forEach.call(sek.querySelectorAll('.reveal'),function(r){r.classList.add('in');});
+    var k=document.querySelector('.wl-k[data-detail="'+sek.id+'"]'); if(k) k.classList.add('wl-aktiv');
+    var el=ziel||sek; setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },30);
+  }
+  function zuHash(h,ev){
+    if(!h||h.length<2) return false;
+    var el; try{ el=document.querySelector(h); }catch(e){ return false; }
+    if(!el) return false;
+    var sek=el.closest('section[data-wl-detail]'); if(!sek) return false;
+    if(ev) ev.preventDefault();
+    oeffnen(sek, el===sek?null:el);
+    if(history.replaceState) history.replaceState(null,'',h);
+    return true;
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    zuHash(a.getAttribute('href'),e);
+  });
+  window.addEventListener('hashchange',function(){ zuHash(location.hash); });
+  if(location.hash) setTimeout(function(){ zuHash(location.hash); },400);
+})();
+</script>
+</body>
 </html>
