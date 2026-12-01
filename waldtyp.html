@@ -112,6 +112,12 @@
     font-size:1.4rem; color:var(--green); margin:0 0 .6rem;
   }
   .tipp p { margin:0 0 1rem; font-size:.97rem; line-height:1.75; }
+  .tipp2 { text-align:left; margin-top:1.4rem; padding:1.2rem 1.3rem; border:1px solid var(--linie); border-radius:2px; }
+  .tipp2-kicker { display:block; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:.45rem; }
+  .tipp2 h3 { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:500; color:var(--green); margin:0 0 .3rem; font-size:1.25rem; }
+  .tipp2 p { margin:0 0 .7rem; font-size:.9rem; line-height:1.7; }
+  .tipp2 .tipp2-haken { font-style:italic; font-size:1rem; }
+  .tipp2-link { font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); border-bottom:1px solid var(--gold); padding-bottom:2px; text-decoration:none; }
 
   .knopf {
     display:inline-flex; align-items:center; justify-content:center; width:100%;
@@ -359,6 +365,14 @@
           "<p>" + escape(t.tippText) + "</p>" +
           '<a class="knopf" href="' + t.tippLink + '" target="_blank" rel="noopener">' + escape(t.tippKnopf) + "</a>" +
         "</div>" +
+        (Date.now() < Date.parse("2027-01-07T00:00:00+01:00") ?
+        '<div class="tipp2">' +
+          '<span class="tipp2-kicker">Bis zum 6. Januar · noch ein Tipp</span>' +
+          "<h3>Waldrauhnächte</h3>" +
+          '<p class="tipp2-haken">Nicht einfach ins nächste Jahr stolpern.</p>' +
+          "<p>Zwölf Nächte, in denen du verstehst, was dich dieses Jahr Kraft gekostet hat, was dir gutgetan hat und was du künftig anders machen möchtest. Dein Anker dabei: ein Stück Wald.</p>" +
+          '<a class="tipp2-link" href="/waldrauhnaechte/">Begleitbuch ansehen · ab 24,90&nbsp;€</a>' +
+        "</div>" : "") +
       "</section>" +
 
       '<section class="post" id="post">' +
