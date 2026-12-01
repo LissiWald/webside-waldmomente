@@ -1991,6 +1991,28 @@ section[data-wl-detail].wl-offen{display:block}
 @keyframes wlWelle{0%,100%{transform:scaleY(.45);transform-origin:bottom}50%{transform:scaleY(1);transform-origin:bottom}}
 .wvh-wer b{font-weight:500;color:#ecd8a5;font-style:normal;display:block;font-size:.8em;letter-spacing:.18em;text-transform:uppercase;font-family:'Jost',sans-serif;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.wl-wellen i{animation:none}}
+
+/* Kacheln einzeln untereinander */
+.wl-kacheln{grid-template-columns:1fr!important;max-width:940px;gap:30px!important}
+.wl-k{flex-direction:row!important;align-items:stretch}
+.wl-k .wl-bild{flex:0 0 clamp(220px,34%,320px);aspect-ratio:auto;min-height:300px}
+.wl-inhalt{display:flex;flex-direction:column;flex:1;padding:30px 34px 28px}
+.wl-inhalt .wl-tag,.wl-inhalt strong,.wl-inhalt .wl-kt,.wl-inhalt .wl-preis{padding-left:0!important;padding-right:0!important}
+.wl-inhalt .wl-tag{padding-top:0!important}
+.wl-inhalt strong{font-size:34px!important;padding-top:8px!important}
+.wl-haken{font:italic 400 22px/1.35 'Cormorant Garamond',Georgia,serif;color:#ecd8a5;margin-top:8px}
+.wl-inhalt .wl-kt{font-size:15px!important;line-height:1.8!important;padding-top:12px!important;flex:1}
+.wl-inhalt .wl-preis{padding-top:16px!important}
+.wl-inhalt .wl-knopf{margin:16px 0 0!important;align-self:flex-start;padding:12px 26px!important}
+@media (max-width:650px){
+ .wl-k{flex-direction:column!important}
+ .wl-k .wl-bild{flex:none;aspect-ratio:auto;min-height:0;height:360px;padding:18px;background:radial-gradient(ellipse at 50% 30%,#2d4a3555,transparent 70%),#0b1d16}
+ .wl-k .wl-bild img{object-fit:contain!important;box-shadow:0 18px 40px #0009}
+ .wl-inhalt{padding:22px 20px 24px}
+ .wl-inhalt strong{font-size:28px!important}
+ .wl-haken{font-size:20px}
+ .wl-inhalt .wl-knopf{align-self:stretch;text-align:center}
+}
 #about{display:none!important}
 .wl-p{font-size:15px;line-height:1.85;color:#d3dccd;margin:0 0 14px;max-width:580px}
 @media (max-width:650px){.wl-p{font-size:14.5px;text-align:left}}
@@ -2242,10 +2264,10 @@ section[data-wl-detail].wl-offen{display:block}
  </div>
  <div class="wl-angebot-kopf"><p class="wl-eyebrow">Digitale Waldmomente</p><h3>Was du von mir mitnehmen kannst.</h3><p>Tippe auf eine Kachel, dann erfährst du mehr.</p></div>
  <div class="wl-kacheln">
- <a class="wl-k wl-k--hervor" href="#waldrauhnaechte" data-detail="waldrauhnaechte"><span class="wl-bild"><img src="assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="wl-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="wl-kt">Zwölf Nächte, zwölf Monate, dein Jahresrückblick. Mit Petras Räucherkunde.</span><span class="wl-preis">ab 24,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
- <a class="wl-k" href="#spur" data-detail="spur"><span class="wl-bild"><img src="waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="wl-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="wl-kt">Zwölf Beobachtungsaufgaben für deinen nächsten Waldspaziergang.</span><span class="wl-preis">7,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
- <a class="wl-k" href="#workbook" data-detail="workbook"><span class="wl-bild"><img src="waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="wl-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="wl-kt">Du musst nicht alles tragen. 36 Seiten für deine Pause, digital ausfüllbar.</span><span class="wl-preis">24,90 €</span><span class="wl-knopf">Mehr erfahren</span></a>
- <a class="wl-k" href="#waldkalender" data-detail="waldkalender"><span class="wl-bild"><img src="assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="wl-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="wl-kt">Ein Jahr Wald, jeden Monat ein großes Waldfoto. DIN A3.</span><span class="wl-preis">24,90 € inkl. Versand</span><span class="wl-knopf">Mehr erfahren</span></a>
+ <a class="wl-k wl-k--hervor" href="#waldrauhnaechte" data-detail="waldrauhnaechte"><span class="wl-bild"><img src="assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="wl-inhalt"><span class="wl-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="wl-haken">Nicht einfach ins nächste Jahr stolpern.</span><span class="wl-kt">Zwölf Nächte, in denen du verstehst, was dich dieses Jahr Kraft gekostet hat, was dir gutgetan hat und was du künftig anders machen möchtest. Dein Anker dabei: ein Stück Wald.</span><span class="wl-preis">ab 24,90 €</span><span class="wl-knopf">Mehr erfahren</span></span></a>
+ <a class="wl-k" href="#spur" data-detail="spur"><span class="wl-bild"><img src="waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="wl-inhalt"><span class="wl-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="wl-haken">Rausgehen ist das eine. Wirklich ankommen das andere.</span><span class="wl-kt">Zwölf besondere Waldimpulse, die deinen Kopf beschäftigen, ohne ihn zu belasten. Danach ist selbst dein altbekannter Waldweg voller neuer Entdeckungen.</span><span class="wl-preis">7,90 €</span><span class="wl-knopf">Mehr erfahren</span></span></a>
+ <a class="wl-k" href="#workbook" data-detail="workbook"><span class="wl-bild"><img src="waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="wl-inhalt"><span class="wl-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="wl-haken">Du hast an alles gedacht. Außer an dich.</span><span class="wl-kt">36 Seiten, auf denen es endlich mal um dich geht. Du erkennst, was dich erschöpft, was dir fehlt und was du in deinem Alltag verändern möchtest.</span><span class="wl-preis">24,90 €</span><span class="wl-knopf">Mehr erfahren</span></span></a>
+ <a class="wl-k" href="#waldkalender" data-detail="waldkalender"><span class="wl-bild"><img src="assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="wl-inhalt"><span class="wl-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="wl-haken">Für die 365 Tage, an denen du nicht im Wald wohnen kannst.</span><span class="wl-kt">Zwölf meiner schönsten Waldaufnahmen verwandeln jede Wand in ein Fenster zum Wald. Ein Blick, und dein Alltag rückt für einen Moment in den Hintergrund.</span><span class="wl-preis">24,90 € inkl. Versand</span><span class="wl-knopf">Mehr erfahren</span></span></a>
  </div>
  </section>
 
