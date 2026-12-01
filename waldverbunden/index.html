@@ -722,6 +722,39 @@ html.nach .interlude { order: 5; } html.nach .closing { order: 6; } html.nach .r
   .vorab-sterne i { opacity: .6; }
 }
 
+
+/* Lissi und Angebote */
+.lissi{max-width:1180px;margin:0 auto;padding:90px 6% 40px}
+html.vorab .lissi{order:4} html.live .lissi{order:2} html.nach .lissi{order:2}
+html.live .werbung, html.nach .werbung{display:none}
+.lissi-kopf{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.lissi-foto{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid #e3d1a155;box-shadow:0 0 0 8px #0b1d1680,0 0 0 9px #c6a56d55,0 30px 70px #0008}
+.lissi-text h2{font:400 clamp(32px,4.2vw,52px)/1.08 var(--serif);margin:0 0 18px}
+.lissi-text h2 em{color:var(--gold)}
+.lissi-wer{font:italic 400 22px/1.5 var(--serif);color:#dde5d8;margin:0 0 10px;max-width:560px}
+.lissi-zwischen{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:64px 0 18px;text-align:center}
+.lissi-gratis{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gratis{display:flex;flex-direction:column;gap:8px;padding:28px 30px;border:1px solid #c6a56d66;background:radial-gradient(ellipse at 20% 0,#c6a56d22,transparent 60%),#0b1d16b3;transition:border-color .3s,transform .3s}
+.gratis:hover{border-color:var(--gold);transform:translateY(-3px)}
+.g-zeichen{font-size:24px;color:var(--gold)}
+.gratis strong{font:400 32px/1.1 var(--serif);color:var(--cream)}
+.gratis span:not(.g-zeichen){font-size:13.5px;line-height:1.75;color:#cdd7c8}
+.gratis em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.lissi-kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kachel{display:flex;flex-direction:column;border:1px solid #c6a56d44;background:#0b1d16b3;transition:border-color .3s,transform .3s}
+.kachel:hover{border-color:var(--gold);transform:translateY(-3px)}
+.kachel--hervor{border-color:#c6a56dbb;box-shadow:0 0 50px #c6a56d26}
+.k-bild{display:block;aspect-ratio:1;overflow:hidden;background:#0b1d16}
+.k-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.k-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:16px 18px 0}
+.kachel strong{font:400 25px/1.15 var(--serif);color:var(--cream);padding:6px 18px 0}
+.k-text{font-size:13px;line-height:1.7;color:#cdd7c8;padding:8px 18px 0;flex:1}
+.k-preis{font:500 20px var(--serif);color:var(--gold-hell,#ecd8a5);padding:12px 18px 0}
+.k-knopf{margin:14px 18px 20px;padding:11px 14px;border:1px solid var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--cream)}
+.kachel--hervor .k-knopf{background:linear-gradient(135deg,#f0e0b3,#c6a56d);color:#11271e;border-color:transparent}
+.lissi-alle{text-align:center;margin-top:28px}
+@media (max-width:900px){.lissi-kacheln{grid-template-columns:1fr 1fr}}
+@media (max-width:650px){.lissi{padding-top:60px}.lissi-kopf{grid-template-columns:1fr}.lissi-foto{max-width:300px;margin:0 auto}.lissi-text{text-align:center}.lissi-gratis{grid-template-columns:1fr}.lissi-kacheln{gap:12px}.kachel strong{font-size:21px}.k-text{font-size:12.5px}}
 </style></head>
 <!-- TEIL 1: Seitenaufbau und Texte. -->
 <body>
@@ -777,7 +810,7 @@ html.nach .interlude { order: 5; } html.nach .closing { order: 6; } html.nach .r
 })();
 </script>
 </div>
-<div class="vorab-knoepfe"><a class="vorab-knopf" id="v-cta" href="#" data-ics download="waldverbunden-erinnerung.ics">Erinnere mich jeden Morgen</a><a class="vorab-link" href="#so">So funktioniert es</a><a class="vorab-link" href="#rauhnaechte">Die Rauhnächte</a></div>
+<div class="vorab-knoepfe"><a class="vorab-knopf" id="v-cta" href="#" data-ics download="waldverbunden-erinnerung.ics">Erinnere mich jeden Morgen</a><a class="vorab-link" href="#so">So funktioniert es</a><a class="vorab-link" href="#lissi">Meine Angebote</a></div>
 </div>
 <ol class="vorab-schritte">
 <li><a href="#so"><b>I</b><strong>Jeden Morgen um 8 Uhr</strong><span>Eine neue Tür öffnet sich.</span></a></li>
@@ -849,6 +882,32 @@ html.nach .interlude { order: 5; } html.nach .closing { order: 6; } html.nach .r
 
 <section class="hero" aria-labelledby="title"><img class="hero-photo" src="assets/DSC07929.webp" alt="Lissis Winterwald mit schneebedeckten Tannen und einem kleinen Bach"><div class="hero-shade"></div><canvas id="frost" aria-hidden="true"></canvas><div class="hero-content"><p class="eyebrow">DER WALDMOMENTE ADVENTSKALENDER</p><h1 id="title"><span class="h1-wald">Wald</span><span class="h1-gold">verbunden.</span></h1><div class="goldline"></div><p class="lead">24 Türchen voller Natur und Geschichten.</p><p class="description">Gemeinsam mit Partnerinnen,<br>die meine Liebe zum Wald teilen.</p><a class="enter" href="#advent">Den Advent entdecken <i class="pfeil pfeil--ab" aria-hidden="true"></i></a></div><button class="featured" id="featured" aria-label="Erstes Türchen zum Ausprobieren öffnen"><span class="featured-frame"><span class="featured-light" aria-hidden="true"></span><span class="arch-border"></span><span class="featured-word">Ein kleiner<br><em>Anfang.</em></span><span class="featured-number">01</span><span class="featured-star" aria-hidden="true">✧</span></span><span class="featured-caption">DEIN ERSTES TÜRCHEN <i class="pfeil pfeil--klein" aria-hidden="true"></i></span></button><div class="hero-bottom"><span>1. BIS 24. DEZEMBER</span><span>MIT LIEBE ZUM WALD. VON LISSI.</span><a href="#advent" aria-label="Zum Kalender scrollen"><i class="pfeil pfeil--ab" aria-hidden="true"></i></a></div></section>
 <section class="calendar-section" id="advent"><div class="section-top"><div><p class="eyebrow">JEDEN TAG EINE ENTDECKUNG</p><h2>Der Dezember hat<br><em>24 kleine Geheimnisse.</em></h2></div><div class="section-aside"><p>Ein Foto. Eine Geschichte. Eine besondere Idee.<br>Hinter jedem Türchen wartet etwas anderes.</p><span class="progress"><span id="opened-count">0</span> VON 24 ENTDECKT</span></div></div><div id="calendar" class="calendar" aria-label="Die 24 Adventstürchen"></div><div class="below-calendar"><span>Ein geöffnetes Türchen bleibt für dich offen.</span><button id="reset">Entdeckungen zurücksetzen</button></div></section>
+<section class="lissi" id="lissi" aria-labelledby="lissi-titel">
+<div class="lissi-kopf">
+<img class="lissi-foto" src="assets/lissi-portraet.jpg" width="720" height="900" alt="Lissi lachend im Regen im Wald, mit grüner Kapuze und Brille" loading="lazy">
+<div class="lissi-text">
+<p class="eyebrow">LISSI · WALDMOMENTE</p>
+<h2 id="lissi-titel">Ich bin Lissi und ich bringe den Wald zu dir.<br><em>Auch wenn du gerade am Schreibtisch sitzt.</em></h2>
+<p class="lissi-wer">Konditormeisterin. Mutter. Zertifiziert in Waldbaden und Naturtherapie. Und jemand, der den Wald braucht wie andere ihren Kaffee.</p>
+<a class="textlink" href="https://www.instagram.com/waldmomente/" target="_blank" rel="noopener">@waldmomente auf Instagram</a>
+</div>
+</div>
+
+<p class="lissi-zwischen">Zum sofort Ausprobieren · kostenlos</p>
+<div class="lissi-gratis">
+<a class="gratis" href="../#spielwiese"><span class="g-zeichen" aria-hidden="true">♫</span><strong>Hör in den Wald.</strong><span>Tippe auf Vögel, Wind oder Regen und mische dir deine eigene Stille.</span><em>Reinhören</em></a>
+<a class="gratis" href="../waldtyp.html"><span class="g-zeichen" aria-hidden="true">✦</span><strong>Welcher Waldtyp bist du?</strong><span>Acht Fragen, zwei Minuten. Am Ende bekommst du einen Auftrag für deinen nächsten Spaziergang.</span><em>Test starten</em></a>
+</div>
+
+<p class="lissi-zwischen">Digitales Waldbaden</p>
+<div class="lissi-kacheln">
+<a class="kachel kachel--hervor" href="../waldrauhnaechte/#rn-leseprobe"><span class="k-bild"><img src="../assets/waldrauhnaechte-cover.jpg" alt="Das Begleitbuch Waldrauhnächte" loading="lazy"></span><span class="k-tag">Für die Rauhnächte ab 21. Dezember</span><strong>Waldrauhnächte</strong><span class="k-text">Zwölf Nächte, zwölf Monate, dein Jahresrückblick. Mit Petras Räucherkunde.</span><span class="k-preis">ab 24,90 €</span><span class="k-knopf">Erst die Leseprobe</span></a>
+<a class="kachel" href="../#spur"><span class="k-bild"><img src="../waldmomente-spur-cover.jpg" alt="Cover Waldmomente auf der Spur" loading="lazy"></span><span class="k-tag">Für draußen</span><strong>Waldmomente auf der Spur</strong><span class="k-text">Zwölf Beobachtungsaufgaben für deinen nächsten Waldspaziergang.</span><span class="k-preis">7,90 €</span><span class="k-knopf">Ansehen</span></a>
+<a class="kachel" href="../#workbook"><span class="k-bild"><img src="../waldmomente-workbook-cover.jpg" alt="Cover Waldmomente Workbook" loading="lazy"></span><span class="k-tag">Für dich</span><strong>Waldmomente Workbook</strong><span class="k-text">Du musst nicht alles tragen. 36 Seiten für deine Pause, digital ausfüllbar.</span><span class="k-preis">24,90 €</span><span class="k-knopf">Ansehen</span></a>
+<a class="kachel" href="../#waldkalender"><span class="k-bild"><img src="../assets/waldkalender-cover.jpg" alt="Wald statt WLAN, der Waldkalender 2027" loading="lazy"></span><span class="k-tag">Für die Wand · gedruckt</span><strong>Waldkalender 2027</strong><span class="k-text">Ein Jahr Wald, jeden Monat ein großes Waldfoto. DIN A3.</span><span class="k-preis">24,90 € inkl. Versand</span><span class="k-knopf">Ansehen</span></a>
+</div>
+<p class="lissi-alle"><a class="textlink" href="../#produkte">Alle Angebote ansehen</a></p>
+</section>
 <section class="interlude"><div class="interlude-photo"><img src="assets/IMG_9131.webp" alt="Grünes Moos mit kleinen Schneeresten" loading="lazy"></div><div class="interlude-text"><p class="eyebrow">WALDVERBUNDEN</p><h2>Was uns verbindet,<br><em>wächst draußen.</em></h2><p>Dieser Adventskalender bringt Waldmomente und Partnerinnen zusammen, die ihre Liebe zum Wald auf ganz eigene Weise zeigen. In Büchern, in ihrer Arbeit und in den Dingen, die sie gestalten.</p><p>Im Dezember öffnen sich hier ihre Türchen, eines pro Tag.</p><a class="textlink" href="https://www.instagram.com/waldmomente/" target="_blank" rel="noopener">Waldmomente auf Instagram</a></div></section>
 <div class="closing"><span class="ornament" aria-hidden="true">✧</span><p>Schön, dass du hier bist.</p><span class="eyebrow">LISSI · WALDMOMENTE</span></div>
 </main><footer><a class="wordmark" href="https://waldmomente.me" target="_blank" rel="noopener">Waldmomente</a><span>Waldverbunden · Advent 2026</span><div><a href="https://waldmomente.me/impressum.html" target="_blank" rel="noopener">Impressum</a><a href="https://waldmomente.me/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></div><p class="credits">Waldfotografie: Lissi · Musik: Erik Satie, Gymnopédie Nr. 1, Klavier: Robin Alciatore / <a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg" target="_blank" rel="noopener">Musopen</a> (gemeinfrei).<br>Weihnachtsmusik: „Dance of the Sugar Plum Fairy“, FiftySounds, Esther Garcia (<a href="https://www.fiftysounds.com" target="_blank" rel="noopener">fiftysounds.com</a>), unverändert.<br>Schritte: „Footsteps in icy snow“, AugustSandberg, <a href="https://freesound.org/people/AugustSandberg/sounds/677720/" target="_blank" rel="noopener">Freesound</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noopener">CC0</a>, unverändert.</p></footer>
