@@ -1452,7 +1452,14 @@ window.WALDVERBUNDEN_INHALTE = {
    "illustration": {
     "src": "assets/kerstin-karte.webp",
     "alt": "Kerstin von Tones of Cozyness stellt sich vor, daneben zwei gemalte Pilze"
-   }
+   },
+   "videos": [
+    {
+     "src": "assets/kerstin-pilzwanderung.mp4",
+     "poster": "assets/kerstin-pilzwanderung.jpg",
+     "schleife": true
+    }
+   ]
   },
   "18": {
    "name": "Lissi",
@@ -2669,4 +2676,48 @@ let resumeAudio=[];document.addEventListener('visibilitychange',()=>{if(document
   Array.prototype.forEach.call(document.querySelectorAll('[data-ics]'), function (a) { a.setAttribute('href', href); });
 })();
 </script><script data-goatcounter="https://waldmomente.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* Tuerchen 17: Kerstins Pilze fliegen durchs Tuerchen */
+.pilzflug{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483000}
+.pilzflug img{position:absolute;bottom:-110px;height:auto;opacity:.85;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:pilzflug linear infinite;will-change:transform}
+@keyframes pilzflug{0%{transform:translate(0,0) rotate(-12deg)}25%{transform:translate(34px,-32vh) rotate(9deg)}50%{transform:translate(-26px,-64vh) rotate(-7deg)}75%{transform:translate(28px,-96vh) rotate(11deg)}100%{transform:translate(0,-135vh) rotate(-9deg)}}
+.kerstin-welt{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:1.6rem 0 1.2rem}
+.kerstin-welt img{width:31%;max-width:160px;height:auto;animation:kerstinwiegen 5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.kerstin-welt img:nth-child(2){animation-delay:-1.7s}.kerstin-welt img:nth-child(3){animation-delay:-3.1s}
+@keyframes kerstinwiegen{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.kerstin-welt img{animation:none}}
+</style>
+<script>
+(function () {
+  var dlg = document.getElementById('door-dialog'), box = document.getElementById('door-content');
+  if (!dlg || !box) return;
+  var PILZE = ['morchel', 'trueffel', 'maronen', 'hallimasch', 'panther'];
+  var WELT = [['maedchen', 'Gemaltes Mädchen, das an einem großen Pilz lehnt'], ['buecher', 'Gemalter Bücherstapel mit Tasse'], ['sessel', 'Gemalter Ohrensessel mit Decke und Tasse']];
+  function nummer() { var m = box.querySelector('.media-number'); return m ? parseInt(m.textContent, 10) : 0; }
+  function weg() { var l = document.querySelector('.pilzflug'); if (l) l.remove(); }
+  function an() {
+    if (nummer() !== 17) { weg(); return; }
+    var copy = box.querySelector('.door-copy');
+    if (copy && !copy.querySelector('.kerstin-welt')) {
+      var w = document.createElement('div'); w.className = 'kerstin-welt';
+      WELT.forEach(function (e) { var i = new Image(); i.src = 'assets/kerstin-' + e[0] + '.webp'; i.alt = e[1]; i.loading = 'lazy'; w.appendChild(i); });
+      var h = copy.querySelector('h2'), p = h ? h.nextElementSibling : null; while (p && p.tagName !== 'P') p = p.nextElementSibling; if (p) p.after(w); else copy.appendChild(w);
+    }
+    if (document.querySelector('.pilzflug')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var l = document.createElement('div'); l.className = 'pilzflug'; l.setAttribute('aria-hidden', 'true');
+    var klein = window.innerWidth < 700, anzahl = klein ? 7 : 10;
+    for (var k = 0; k < anzahl; k++) {
+      var img = new Image(); img.src = 'assets/kerstin-' + PILZE[k % PILZE.length] + '.webp'; img.alt = '';
+      var s = klein ? 24 + Math.random() * 20 : 36 + Math.random() * 40, d = 14 + Math.random() * 12;
+      img.style.width = s + 'px'; img.style.left = (Math.random() * 94) + '%';
+      img.style.animationDuration = d + 's'; img.style.animationDelay = (-Math.random() * d) + 's';
+      l.appendChild(img);
+    }
+    dlg.appendChild(l);
+  }
+  new MutationObserver(an).observe(box, { childList: true });
+  dlg.addEventListener('close', weg);
+})();
+</script>
 </body></html>
