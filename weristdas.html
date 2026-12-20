@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Wer ist das bei euch?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zwölf kleine Szenen. Tipp an, wer das ist. Dauert eine Minute.">
+<meta property="og:title" content="Wer ist das bei euch?"><meta property="og:description" content="Zwölf kleine Szenen. Tipp an, wer das ist.">
+<meta name="theme-color" content="#1E2E24">
+<style>
+@font-face{font-family:C;src:url(assets/fonts/cormorant-normal-latin.woff2) format('woff2');font-weight:300 600;font-style:normal}
+@font-face{font-family:C;src:url(assets/fonts/cormorant-italic-latin.woff2) format('woff2');font-weight:300 600;font-style:italic}
+:root{color-scheme:dark;--bg:#1E2E24;--ink:#F0ECE2;--gold:#C4A870;--sub:#B4B6A6;--line:#586250}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.4 C,Georgia,serif;overflow-x:clip}
+main{max-width:560px;min-height:100vh;min-height:100svh;margin:auto;padding:22px 24px 32px;display:flex;flex-direction:column}
+h1,h2,p{margin:0}h1,h2{font-weight:500;line-height:1.08;text-wrap:balance}em{color:var(--gold)}
+.kopf{font-size:15px;letter-spacing:.2em;color:#9CA28E;padding-bottom:12px;border-bottom:1px solid var(--line);margin-right:-24px}
+section{flex:1;display:flex;flex-direction:column}[hidden]{display:none!important}
+button,.btn{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;min-height:54px;padding:10px 18px;cursor:pointer;text-align:left;text-decoration:none;display:block;width:100%}
+button:active{border-color:var(--gold);color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover){button:hover{border-color:var(--gold)}}
+.gold{background:var(--gold);border-color:var(--gold);color:#1E2E24;text-align:center;font-size:23px}.gold:active{color:#1E2E24}
+.leise{border:0;color:var(--sub);padding:10px 0;width:auto;min-height:44px}
+svg{display:block}.sub{color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#start h1{font-size:clamp(44px,13vw,64px);margin:26px 0 14px}#start svg{width:min(72vw,36svh,340px);margin:26px auto}#start .gold{margin:auto 0 10px}
+#frage svg{width:min(42vw,20svh,230px);margin:16px auto 4px}#frage h2{font-size:clamp(26px,7.4vw,38px);margin:8px 0 18px;min-height:3.24em;display:flex;align-items:center}
+#wahl{display:grid;gap:10px;margin-top:auto}#z{text-align:center}
+#erg img{width:100%;display:block;margin:20px 0 12px;border:1px solid var(--line)}
+#erg h2{font-size:34px;margin:44px 0 10px}#liste{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#liste button{width:auto;min-height:46px;padding:6px 14px}#liste [aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#satz{font-size:28px;line-height:1.2;font-style:italic;color:var(--gold);margin:12px 0 18px}.stapel{display:grid;gap:10px}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:17px;color:var(--sub)}footer a{color:inherit;display:inline-block;padding:10px 0}
+</style></head><body><main>
+<div class="kopf">@WALDMOMENTE</div>
+<section id="start"><h1>Wer ist das <em>bei euch?</em></h1><p class="sub">Zwölf kleine Szenen. Tipp an, wer das ist.</p><svg viewBox="-110 -110 220 220" aria-hidden="true"></svg><button class="gold" id="los">Los geht’s</button><p class="sub" style="font-size:17px;text-align:center">Eine Minute. Deine Antworten werden nicht gespeichert.</p></section>
+<section id="frage" hidden><svg viewBox="-110 -110 220 220" aria-hidden="true"></svg><p class="sub" id="z"></p><h2 id="f" tabindex="-1" style="outline:0"></h2><div id="wahl"><button data-a="i">Ich</button><button data-a="a">Jemand anders</button><button data-a="w">Wir beide</button><button data-a="k">Ups, keiner</button></div><button class="leise" id="rueck">Zurück</button></section>
+<section id="erg" hidden><img id="bild" alt=""><div class="stapel"><button class="gold" id="teilen">Ergebnis teilen</button></div><p class="sub" id="halt" style="font-size:18px;text-align:center;margin-top:8px">Oder Bild gedrückt halten und sichern.</p>
+<p id="keiner" style="margin-top:26px"></p>
+<div id="ab"><h2>Such dir eins raus.</h2><p class="sub">Tipp drauf. Den Satz dazu kriegst du von mir.</p><div id="liste"></div><div id="sb" hidden><p id="satz" aria-live="polite"></p><button id="kop">Satz kopieren</button></div></div>
+<div id="wb"><h2>Und wenn dann kommt: „Sag mir einfach, was ich machen soll“?</h2><p style="margin:0 0 20px">Dafür hab ich ein Workbook gemacht. <em>Du musst nicht alles tragen.</em> 36 Seiten zum Ausfüllen oder Ausdrucken, 24,90 €.</p><a class="btn gold" href="https://payhip.com/b/YavhW" target="_blank" rel="noopener">Workbook holen</a></div>
+<div id="fr"><h2>Kennst du eine, bei der es elf wären?</h2><p class="sub">Schick ihr den Test.</p></div>
+<button class="leise" id="neu" style="margin-top:22px">Noch mal von vorn</button>
+<footer><a href="https://waldmomente.me">Zur Startseite von Waldmomente</a></footer></section>
+</main><script>{
+const Q=[["Wer stellt die Milch zurück in den Kühlschrank?", "Die Milch", "Die Milch wohnt im Kühlschrank. Bring sie heim."], ["Wer hängt die neue Klorolle auf, statt sie obendrauf zu stellen?", "Die Klorolle", "Die Rolle gehört auf den Halter. Er beißt nicht."], ["Wer sieht den Krümel, über den alle drüberlaufen?", "Der Krümel", "Da liegt was. Du stehst drauf."], ["Wer findet, was angeblich nirgends ist?", "Das Suchen", "Such du. Ich sag warm oder kalt."], ["Wer räumt die Spülmaschine überhaupt aus?", "Die Spülmaschine", "Sie ist fertig. Du bist dran."], ["Wer hat immer ein Pflaster dabei?", "Die Pflaster", "Heute hast du die Pflaster dabei. Und die Taschentücher."], ["Wer geht ins Bad, und prompt klopft jemand?", "Die Ruhe im Bad", "Ich bin im Bad. Klopf woanders."], ["Wer fängt ein Buch an und liest seit März dieselbe Seite?", "Das Buch", "Ich lese jetzt. Erst ab Seite zwölf bin ich wieder da."], ["Wer hat Urlaub und putzt erst mal die Fenster?", "Die Fenster", "Ich hab Urlaub. Die Fenster auch."], ["Wer packt die Regenjacken ein, obwohl alle sagen, es bleibt trocken?", "Die Regenjacken", "Diesmal packst du die Jacken ein. Es regnet bestimmt."], ["Wer will nur mal kurz allein in den Wald, und alle kommen mit?", "Der Wald", "Ich geh in den Wald. Allein. Ich bring euch einen Zapfen mit."], ["Und wer trägt beim Ausflug den Familienrucksack?", "Der Familienrucksack", "Heute trägst du den Rucksack. Ich trag die Sonnenbrille."]];
+const $=i=>document.getElementById(i),G='#C4A870',L='#586250';let A=[],url='',datei=null,satz='';
+// Jahresringe: jeder Ring eine Antwort, Gold heißt "Ich"
+const ring=k=>{const r=9+k*8.1,p=[];for(let t=0;t<72;t++){const a=t/72*Math.PI*2,w=r*(1+.035*Math.sin(a*2+.6)+.022*Math.sin(a*3+k*.25)+.012*Math.sin(a*7+k));p.push([w*Math.cos(a)*1.03,w*Math.sin(a)*.97])}return p};
+const draw=(el,a)=>el.innerHTML='<circle r="2.5" fill="#F0ECE2"/>'+Q.map((_,k)=>{const c=a[k];return`<path d="M${ring(k).map(p=>p.map(n=>n.toFixed(1)).join()).join('L')}Z" fill="none" stroke="${c=='i'?G:c?'#A0A292':L}" stroke-width="${c=='i'?4:c?1.8:.8}" ${c=='k'?'stroke-dasharray="3 6"':''}/>`}).join('');
+const zeig=s=>{for(const x of['start','frage','erg'])$(x).hidden=x!=s;scrollTo(0,0)};
+const frage=()=>{zeig('frage');draw(document.querySelector('#frage svg'),A);$('z').textContent=`${A.length+1} von 12`;$('f').textContent=Q[A.length][0];$('f').focus({preventScroll:true})};
+const spruch=n=>n>9?['„Ich setz mich','gleich dazu.“']:n>6?['Drei Tage weg?','Das Handy käme mit.']:n>3?['Fast gerecht verteilt.','Wer hat eigentlich gezählt?']:n?['Hier macht noch jemand mit.','Den Menschen behalte ich.']:['Läuft bei uns.','Oder ich frag mal lieber nach.'];
+const ergebnis=async()=>{const n=A.filter(x=>x=='i').length,k=A.filter(x=>x=='k').length;zeig('erg');
+ await Promise.all([document.fonts.load('500 40px C'),document.fonts.load('italic 500 40px C')]);
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#1E2E24';x.fillRect(0,0,1080,1350);
+ x.fillStyle='#9CA28E';x.font='500 28px C';[...'@WALDMOMENTE'].reduce((p,q)=>(x.fillText(q,p,92),p+x.measureText(q).width+8),64);x.fillStyle=L;x.fillRect(64,120,1016,2);
+ x.fillStyle='#A0A292';x.font='500 44px C';x.fillText('Wer ist das bei uns?',64,196);
+ x.save();x.translate(540,520);x.scale(2.75,2.75);x.fillStyle='#F0ECE2';x.beginPath();x.arc(0,0,2.5,0,7);x.fill();Q.forEach((_,i)=>{const a=A[i];x.beginPath();ring(i).forEach((p,j)=>j?x.lineTo(...p):x.moveTo(...p));x.closePath();x.setLineDash(a=='k'?[3,6]:[]);x.strokeStyle=a=='i'?G:'#A0A292';x.lineWidth=a=='i'?4:1.6;x.stroke()});x.restore();
+ const z=`${n} von 12`;x.fillStyle=G;x.font='italic 500 140px C';x.fillText(z,64,985);x.fillStyle='#F0ECE2';x.font='500 66px C';x.fillText('bin ich.',64,1065);
+ x.fillStyle='#B4B6A6';x.font='500 50px C';spruch(n).forEach((t,i)=>x.fillText(t,64,1180+i*62));
+ $('bild').src=url=c.toDataURL('image/png');$('bild').alt=`${z} bin ich. ${spruch(n).join(' ')}`;
+ c.toBlob(b=>{datei=new File([b],'Wer_ist_das.png',{type:'image/png'});let ok=0;try{ok=navigator.canShare&&navigator.canShare({files:[datei]})}catch{}$('teilen').hidden=!ok;$('halt').textContent=ok?'Oder Bild gedrückt halten und sichern.':'Bild gedrückt halten, sichern und weiterschicken.'});
+ $('keiner').textContent=(n?'Jeder goldene Ring bist du. ':'')+(k?`${k==1?'Der gestrichelte Ring gehört':'Die gestrichelten Ringe gehören'} gerade keinem.`:'');
+ $('ab').hidden=!n;$('wb').hidden=n<4;$('fr').hidden=n>3;$('sb').hidden=true;$('liste').replaceChildren(...Q.flatMap(([,w,t],i)=>{if(A[i]!='i')return[];const b=document.createElement('button');b.textContent=w;b.setAttribute('aria-pressed',false);b.onclick=()=>{for(const o of $('liste').children)o.setAttribute('aria-pressed',o==b);satz=t;$('satz').textContent='„'+satz+'“';$('sb').hidden=false;$('kop').textContent='Satz kopieren'};return[b]}))};
+$('los').onclick=frage;$('wahl').onclick=e=>{const a=e.target.dataset.a;if(!a||A.length>11)return;A.push(a);e.target.blur();A.length<12?frage():ergebnis()};
+$('rueck').onclick=()=>{A.length?(A.pop(),frage()):zeig('start')};$('neu').onclick=()=>{A=[];zeig('start')};
+$('teilen').onclick=()=>navigator.share({files:[datei],text:'Wer ist das bei euch? https://waldmomente.me/weristdas.html'}).catch(()=>{});
+$('kop').onclick=async()=>{try{await navigator.clipboard.writeText(satz);$('kop').textContent='Kopiert. Jetzt nur noch abschicken.'}catch{$('kop').textContent='Bitte den Satz markieren und kopieren'}};
+draw(document.querySelector('#start svg'),[...'iiaiiwiikiia']);
+}</script>
+<script data-goatcounter="https://waldmomente.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
