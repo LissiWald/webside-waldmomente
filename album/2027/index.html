@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E2E24">
+<title>Dein Album | Waldmomente</title>
+<!-- Wie bei der Rallye: Der Link aus dem PDF öffnet diese Seite.
+     Der Code steht hinter dem # im Link und wird nie an den Server geschickt.
+     album.bin ist verschlüsselt und ohne den Code nicht lesbar. -->
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#1E2E24;color:#F0ECE2;font:17px/1.6 system-ui,-apple-system,sans-serif}
+main{width:min(460px,100%)}
+.marke{font-size:12px;letter-spacing:.24em;color:#A0A292;border-bottom:1px solid #586250;padding-bottom:14px;margin:0 0 26px}
+h1{font:400 34px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+p{color:#c9cabd;margin:0 0 20px}label{display:block;margin-bottom:6px}
+input{width:100%;font:inherit;font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:13px;border:1px solid #586250;border-radius:4px;background:#F0ECE2;color:#1E2E24}
+button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:4px;background:#C4A870;color:#1E2E24;font:650 17px system-ui,sans-serif}
+#fehler{color:#edcf9c;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<p class="marke">@WALDMOMENTE</p>
+<h1 id="titel">Dein Album wird geöffnet.</h1>
+<p id="text">Einen Moment, die Fotos kommen gleich.</p>
+<form id="form" hidden>
+<label for="code">Code aus deinem PDF</label>
+<input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+<button>Album öffnen</button>
+</form>
+<p id="fehler" role="status"></p>
+<noscript><p>Öffne diese Seite bitte in Safari oder Chrome mit eingeschaltetem JavaScript.</p></noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id),SPEICHER="wm.jahr.code";
+const putz=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const lies=()=>{try{return localStorage.getItem(SPEICHER)||""}catch{return""}};
+function frag(meldung){$("titel").textContent="Dein Album öffnen";$("text").textContent="Tipp auf den Link in deinem PDF oder gib den Code ein, der dort steht.";$("form").hidden=false;$("fehler").textContent=meldung||"";}
+async function oeffne(code){
+  let daten;
+  try{const r=await fetch("album.bin");if(!r.ok)throw 0;daten=await r.arrayBuffer();}
+  catch{frag("Das Album ließ sich nicht laden. Prüf deine Internetverbindung und versuch es noch einmal.");$("code").value=code;return;}
+  let html,schluessel;
+  try{
+    const roh=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:daten.slice(0,16),iterations:250000},roh,{name:"AES-GCM",length:256},false,["decrypt"]);
+    schluessel=key;
+    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:daten.slice(16,28)},key,daten.slice(28)));
+  }catch{try{localStorage.removeItem(SPEICHER)}catch{}frag("Der Code passt nicht. Schau noch einmal in dein PDF.");return;}
+  try{localStorage.setItem(SPEICHER,code)}catch{}
+  bilderBereit(schluessel,JSON.parse(html.match(/<!--wm:(.*?)-->/)[1]));
+  document.open();document.write(html);document.close();
+}
+// Die Fotos liegen einzeln und verschlüsselt in f/ und werden erst geladen, wenn man sie braucht.
+function bilderBereit(key,namen){
+  const fertig={};
+  const blob=async k=>{const u="f/"+String(namen.indexOf(k)).padStart(3,"0")+".bin";let r;
+    for(let i=0;;i++){try{r=await fetch(u);if(!r.ok)throw 0;break}catch(e){if(i>2)throw e;await new Promise(w=>setTimeout(w,800*(i+1)))}}
+    const d=await r.arrayBuffer(),b=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},key,d.slice(12));
+    return new Blob([b],{type:new Uint8Array(b)[0]===0x52?"image/webp":"image/jpeg"});};
+  window.wmBild=k=>fertig[k]||(fertig[k]=blob(k).then(b=>URL.createObjectURL(b)).catch(e=>{delete fertig[k];throw e}));
+  window.wmAlle=async()=>{const o={};for(const k of namen){const b=await blob(k);o[k]=await new Promise((j,n)=>{const f=new FileReader();f.onload=()=>j(f.result);f.onerror=n;f.readAsDataURL(b)})}return o};
+}
+$("form").addEventListener("submit",e=>{e.preventDefault();const c=putz($("code").value);if(c){$("fehler").textContent="Wird geöffnet …";oeffne(c);}});
+const ausLink=putz(location.hash);
+const start=ausLink.length===16?ausLink:lies();
+start?oeffne(start):frag();
+</script>
+</body>
+</html>
