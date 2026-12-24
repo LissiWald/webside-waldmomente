@@ -2,10 +2,16 @@
 if(matchMedia('(pointer:fine)').matches){const cursor=document.querySelector('#cursor');document.addEventListener('pointermove',e=>{document.body.classList.add('cursor-on');cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});}
 document.querySelectorAll('.rings div').forEach((el,i)=>el.style.setProperty('--ring',i*4.8+'%'));
 const active=new Map(),status=document.querySelector('#sound-status');document.querySelectorAll('[data-sound]').forEach(btn=>{const name=btn.dataset.sound,range=btn.parentElement.querySelector('input');const a=new Audio('klang/'+name+'.mp3');a.loop=true;a.volume=range.value/100;range.addEventListener('input',()=>a.volume=range.value/100);btn.addEventListener('click',async()=>{if(!a.paused){a.pause();btn.setAttribute('aria-pressed','false');active.delete(btn);return}try{await a.play();btn.setAttribute('aria-pressed','true');active.set(btn,a);status.textContent='Mische deine Waldklänge.'}catch(e){status.textContent='Der Klang konnte gerade nicht abgespielt werden.'}})});document.querySelector('#mute').onclick=()=>{active.forEach((a,b)=>{a.pause();b.setAttribute('aria-pressed','false')});active.clear();status.textContent='Alle Klänge sind aus.'};
-/* Payhip-Link fuer das Album hier eintragen, dann erscheint der Kaufknopf. */
-const ALBUM_LINK='';
-const albBuy=document.querySelector('#album-buy');if(ALBUM_LINK){albBuy.href=ALBUM_LINK;albBuy.hidden=false}
-document.querySelector('#album-choice').addEventListener('change',e=>{const jahr=e.target.value==='year';document.querySelector('#album-price').innerHTML=jahr?'79 € <small> · das ganze Jahr, 12 Monate</small>':'7,90 € <small> · '+e.target.value+', 7 Fotoaufträge</small>';document.querySelector('#album-status').textContent=jahr?'Du zahlst zehn Monate und bekommst zwölf. Einzelne Monate gibt es für je 7,90 €.':'Das ganze Jahr gibt es für 79 €, also zehn Monate zahlen und zwölf bekommen.'});
+/* Payhip-Links fuer das Album. Neuen Monat einfach eintragen. */
+const ALBUM_LINKS={year:'https://payhip.com/b/co5C2',Januar:'https://payhip.com/b/w4Ptv'};
+const albBuy=document.querySelector('#album-buy'),albPrice=document.querySelector('#album-price'),albStatus=document.querySelector('#album-status'),albSel=document.querySelector('#album-choice');
+function albumZeigen(){const v=albSel.value,jahr=v==='year',link=ALBUM_LINKS[v];
+albPrice.innerHTML=jahr?'79 € <small> · das ganze Jahr, 12 Monate</small>':'7,90 € <small> · '+v+', 7 Fotoaufträge</small>';
+if(link){albBuy.href=link;albBuy.textContent=jahr?'Das ganze Jahr kaufen':v+' kaufen';albBuy.hidden=false;albStatus.textContent=jahr?'Du zahlst zehn Monate und bekommst zwölf.':'Das ganze Jahr gibt es für 79 €, also zehn Monate zahlen und zwölf bekommen.'}
+else if(!jahr&&ALBUM_LINKS.year){albBuy.href=ALBUM_LINKS.year;albBuy.textContent='Zum ganzen Jahr';albBuy.hidden=false;albStatus.textContent=v+' erscheint bald. Das ganze Jahr kannst du schon jetzt bekommen.'}
+else{albBuy.hidden=true;albStatus.textContent=jahr?'Das ganze Jahr ist bald erhältlich. Den Januar kannst du schon jetzt bekommen.':v+' erscheint bald. Den Januar kannst du schon jetzt bekommen.'}}
+albSel.addEventListener('change',albumZeigen);
+const jan=[...albSel.options].find(o=>o.textContent==='Januar');if(!ALBUM_LINKS.year&&jan)albSel.value='Januar';albumZeigen();
 const wp=document.querySelector('#wp-form');if(wp)wp.addEventListener('submit',()=>{setTimeout(()=>{wp.hidden=true;document.querySelector('.wp-note').hidden=true;document.querySelector('#wp-done').hidden=false},400)});
 document.querySelectorAll('.alt-title .w').forEach((el,i)=>el.style.animationDelay=(0.25+i*0.11)+'s');
 })();
