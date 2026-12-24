@@ -43,3 +43,4 @@ header{height:74px;position:absolute;top:0;width:100%;z-index:10;display:flex;al
 @media(max-width:600px){.alt-cta-in{padding:15px 30px 13px}.alt-cta-a{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.alt-title .w,.alt-sub,.alt-byline,.alt-actions{animation:none;opacity:1;transform:none}.alt-cta,.alt-shimmer,.alt-scroll span{animation:none}}
 @media(max-width:700px){.alt-title{font-size:clamp(38px,10.5vw,54px)}.alt-sub br{display:none}.alt-sub{font-size:19px;margin-top:22px}.alt-byline{font-size:12px;letter-spacing:.2em}.hero-alt{margin:96px 22px 110px}.was-title{font-size:clamp(34px,9vw,46px)}.was-title br{display:none}.was-lines{font-size:22px}}
+[hidden]{display:none!important}
