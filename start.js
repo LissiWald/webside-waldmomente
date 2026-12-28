@@ -1,4 +1,7 @@
 (()=>{'use strict';
+// Alte Sprungmarken aus früheren Links
+const alt={about:'lissi',products:'angebote',sound:'klang',was:'zuhause',faq:'fragen',photos:'fotos',hero:'start'},marke=location.hash.slice(1);
+if(marke==='partners')location.replace('/marken.html');else if(alt[marke])location.replace('#'+alt[marke]);
 const menue=document.querySelector('.menue'),nav=document.querySelector('header nav');
 const zu=()=>{nav.classList.remove('offen');menue.setAttribute('aria-expanded','false')};
 menue.addEventListener('click',()=>menue.setAttribute('aria-expanded',String(nav.classList.toggle('offen'))));
