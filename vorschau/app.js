@@ -21,6 +21,12 @@ document.querySelectorAll('[data-klang]').forEach(knopf=>{
 });
 stumm.addEventListener('click',()=>{alle.forEach(k=>{k.ton.pause();k.knopf.setAttribute('aria-pressed','false')});status.textContent='Alle Klänge sind aus.';pruefen()});
 
+const film=document.querySelector('.klang video'),halt=document.querySelector('.film');
+let laeuft=!matchMedia('(prefers-reduced-motion: reduce)').matches,sichtbar=false;
+const filmStand=()=>{halt.textContent=laeuft?'Video anhalten':'Video abspielen';if(laeuft&&sichtbar)film.play().catch(()=>{});else film.pause()};
+new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;filmStand()}).observe(film);
+halt.addEventListener('click',()=>{laeuft=!laeuft;filmStand()});
+
 const wp=document.querySelector('#wp-form');
 wp.addEventListener('submit',()=>setTimeout(()=>{wp.hidden=true;document.querySelector('#wp-hinweis').hidden=true;document.querySelector('#wp-fertig').hidden=false},400));
 })();
