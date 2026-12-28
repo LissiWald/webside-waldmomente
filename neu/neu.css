@@ -34,3 +34,28 @@
 .warum ul{grid-template-columns:minmax(0,1fr);gap:44px}
 }
 @media(prefers-reduced-motion:reduce){.stamm img{transition:none}.fund{animation:none}}
+
+/* Der Weg: eine feine Linie führt von Station zu Station */
+.pfad{margin:0;padding:0 var(--rand) clamp(20px,3vw,44px);text-align:center;font-style:italic;font-size:clamp(24px,1.9vw,30px);line-height:1.25;color:var(--gold);background:var(--gruen)}
+.pfad::before{content:"";display:block;width:1px;height:clamp(84px,9vw,140px);margin:0 auto 20px;background:var(--gold)}
+.pfad span{display:block;text-wrap:balance}
+.pfad.hell{background:var(--papier);color:#7d6231}
+.pfad.ti{background:var(--tief)}
+.pfad.kl{background:#0d1a12}
+.pfad+section:not(.wer),.pfad+article{padding-top:clamp(56px,6vw,96px)!important}
+.packen{margin-top:clamp(64px,7vw,110px);padding-block:clamp(36px,4vw,60px);border-block:1px solid #c4a87099}
+.packen h3{font-weight:500;font-size:clamp(34px,3vw,48px);line-height:1.12}
+.packen h3+p{margin-top:12px}
+.sachen{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sachen button{min-height:48px;padding:9px 20px;border:1px solid #c4a87099;border-radius:0;background:none;color:var(--creme);font:inherit;font-size:21px;line-height:1.25;cursor:pointer;transition:background .3s,color .3s}
+.sachen [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--tief)}
+.summe{margin-top:32px;min-height:2.3em;font-size:clamp(30px,2.6vw,42px);line-height:1.15;color:var(--gold);text-wrap:balance;font-variant-numeric:lining-nums}
+.danach{margin-top:10px}
+.tippe{margin-top:18px}
+.dauer{margin-bottom:14px;font-variant-numeric:lining-nums}
+.fund h2{font-variant-numeric:lining-nums}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+.pfad::before{transform-origin:top;animation:gehen linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+@keyframes gehen{from{transform:scaleY(0)}}
+}}
+@media(max-width:900px){.sachen{gap:10px}.sachen button{padding:8px 14px;font-size:20px}}
