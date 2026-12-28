@@ -19,3 +19,17 @@ s.querySelector('.pilze').addEventListener('click',e=>{e.stopPropagation();gefun
 z.addEventListener('click',gefunden);
 bild.addEventListener('click',()=>{if(!fertig)h.textContent='Da nicht. Schau mal in den Spalt.'});
 })();
+(()=>{'use strict';
+// Rucksack: nichts wird gespeichert
+const p=document.querySelector('.packen');
+if(p){const k=[...p.querySelectorAll('.sachen button')],s=p.querySelector('.summe'),d=p.querySelector('.danach');
+  k.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+    const n=k.filter(x=>x.getAttribute('aria-pressed')==='true').length;d.hidden=!n;
+    s.textContent=!n?'':n===1?'Eine Sache. Und jetzt noch mal ehrlich.':n<5?n+' Sachen. Nur für heute.':n<9?n+' Sachen. Und die trägst du, während du das hier liest.':n+' Sachen. Stell das Ding mal kurz ab.'}))}
+// Wie lange war man da?
+const e=document.querySelector('.dauer');
+if(e){let zeit=0,seit=document.hidden?0:performance.now();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(seit)zeit+=performance.now()-seit;seit=0}else seit=performance.now()});
+  new IntersectionObserver(x=>{if(!x[0].isIntersecting)return;const m=Math.floor((zeit+(seit?performance.now()-seit:0))/60000);
+    e.textContent=m<1?'Zurück am Parkplatz. Das ging schnell.':'Zurück am Parkplatz. Du warst '+(m===1?'eine Minute':m+' Minuten')+' im Wald.'}).observe(e)}
+})();
