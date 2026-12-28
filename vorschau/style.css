@@ -316,3 +316,7 @@ form{flex-direction:column}
 .seite img{display:block;width:100%;height:auto;border:1px solid #c4a87099}
 .seite figcaption{margin-top:16px;font-style:italic;font-size:21px}
 @media(min-width:901px){.seite{max-width:1080px;margin-inline:auto}}
+.dezember{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(40px,6vw,110px);margin-top:clamp(72px,8vw,130px)}
+.dezember h3{font-weight:500;font-size:clamp(34px,3vw,48px);line-height:1.12;text-wrap:balance}
+.dezember p+p{margin-top:18px}
+@media(max-width:900px){.dezember{grid-template-columns:minmax(0,1fr)}}
