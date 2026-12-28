@@ -33,8 +33,8 @@ header nav a{text-decoration:none;font-size:19px;padding:8px 0}
 header nav a:hover{text-decoration:underline}
 .menue{display:none;background:none;border:0;padding:10px 0;font-size:20px;font-weight:600}
 .einstieg{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;color:#fff;background:var(--gruen);overflow:hidden}
-.einstieg img{position:absolute;top:0;right:0;width:57%;height:100%;object-fit:cover;object-position:50% 38%}
-.einstieg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1a14b3,transparent 20%) right/57% 100% no-repeat}
+.einstieg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.einstieg::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1a14b3,transparent 24%),linear-gradient(75deg,#0d1510d9,#0d151099 36%,transparent 64%)}
 .einstieg>div{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,6vw,76px)}
 .einstieg .knopf{margin-top:30px}
 h1{font-size:clamp(56px,min(9vw,19svh),150px);max-width:4.6em;line-height:.88;font-weight:400}
@@ -149,8 +149,8 @@ header nav{display:none;position:absolute;top:74px;right:var(--rand);left:var(--
 header nav.offen{display:flex}
 header nav a{padding:13px 0;font-size:23px}
 .auftakt,.lissi,.angebot,.workbook,.zwei,.koop-text,.fragen{grid-template-columns:minmax(0,1fr)}
-.einstieg img{width:100%;object-position:62% 50%}.einstieg p{max-width:24em}
-.einstieg::after{background:linear-gradient(#0f1a14a6,transparent 16%),linear-gradient(transparent 44%,#0d1510b3 62%,#0d1510eb)}
+.einstieg{background:#121d17}.einstieg img{height:62%;object-position:50% 100%}.einstieg p{max-width:24em}
+.einstieg::after{background:linear-gradient(#0f1a14a6,transparent 16%),linear-gradient(transparent 40%,#121d17 62%)}
 .workbook figure{order:0}
 .workbook img{max-width:270px}
 .album{padding-top:0}
