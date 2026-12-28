@@ -259,6 +259,6 @@ form{flex-direction:column}
 @media(max-width:900px){.stueck .deckel{width:62%}}
 @media(max-width:430px){.wahl{gap:0 18px}.wahl .knopf{font-size:19px}}
 #album .cover{background:var(--tief)}
-#album .cover::before{content:"";position:absolute;inset:-60px;background:url(bilder/album.webp) center/cover;filter:blur(26px) brightness(.5)}
+#album .cover::before{content:"";position:absolute;inset:-60px;background:url(bilder/farn.webp) center/cover;filter:blur(26px) brightness(.5)}
 #album .deckel{box-shadow:0 40px 90px -16px #000c}
 @media(min-width:901px){.wer{align-items:stretch}.wer .text{align-self:center}.wer picture{position:relative;min-height:min(108vh,1100px)}.wer img{position:absolute;inset:0;height:100%}}
