@@ -69,18 +69,7 @@ details p{padding:0 30px 22px 0}
 /* Kostenlos */
 .gratis{padding-block:var(--luft)}
 .gratis>.gross{color:var(--gold);margin-top:18px}
-.klang{margin-top:clamp(56px,7vw,110px)}
 .gratis h3+p{margin:14px 0 26px;max-width:27em}
-.regler{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.4vw,40px)}
-.regler>div{border-top:1px solid #c4a87080;padding-top:6px}
-.regler button{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;padding:12px 0;font-size:clamp(29px,2.5vw,36px);line-height:1.1;text-align:left}
-.regler button::after{content:"an";font-size:18px;opacity:.85}
-.regler button[aria-pressed=true]{color:var(--gold)}
-.regler button[aria-pressed=true]::after{content:"aus"}
-.regler input{width:100%;height:36px;margin:0;accent-color:var(--gold)}
-.regler button[aria-pressed=false]+input{display:none}
-#klang-status{margin-top:22px;font-size:19px;opacity:.85}
-.stumm{margin-top:14px;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:.25em}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(64px,8vw,140px);margin-top:clamp(80px,9vw,140px)}
 form{display:flex;gap:10px}
 form input[type=email]{flex:1;min-width:0;min-height:56px;padding:0 18px;border:1px solid #f0ece299;background:none;border-radius:0}
@@ -132,8 +121,6 @@ header nav a{font-size:30px;padding:13px 0}
 .wer .text{padding:52px var(--rand) var(--luft)}
 .paar{gap:110px}
 .buehne{margin-inline:calc(var(--rand)*-1);padding-block:52px}
-.regler{grid-template-columns:1fr;gap:0}
-.regler>div:last-child{border-bottom:1px solid #c4a87080}
 .fotos figure:first-child{margin-left:calc(var(--rand)*-1)}
 .fotos figure:last-child{margin:0 calc(var(--rand)*-1) 0 12vw}
 .fotos figure:first-child figcaption{padding-left:var(--rand)}
@@ -227,3 +214,28 @@ form{flex-direction:column}
 @keyframes zeigen{0%,100%{opacity:0}25%,75%{opacity:1}}
 }
 .knopf,.kauf{font-variant-numeric:lining-nums}
+
+/* Klangraum wie im Oktober */
+.klangraum{position:relative;overflow:hidden;background:#0d1a12;padding-block:clamp(120px,13vw,200px);text-align:center}
+.klangraum>img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:.3}
+.klangraum>div{position:relative}
+.klangraum h2{font-style:italic;font-size:clamp(52px,7vw,110px)}
+.klangraum .gross{margin-top:24px;text-wrap:balance}
+.kreise{display:flex;flex-wrap:wrap;justify-content:center;gap:34px clamp(26px,3.6vw,60px);margin-top:clamp(64px,6vw,96px)}
+.kreise>div{width:128px;min-height:204px}
+.kreise button{width:100%;background:none;border:0;padding:0;font-size:23px;line-height:1.2;color:#ddcfae}
+.kreis{position:relative;display:grid;place-items:center;width:120px;height:120px;margin:0 auto 16px;border:1px solid #c4a87099;border-radius:50%;background:#0a1a10a6;color:var(--gold);transition:border-color .4s,box-shadow .4s,transform .35s}
+.kreis svg{width:42px;height:42px}
+.kreise button:hover .kreis{border-color:var(--gold);transform:translateY(-4px)}
+.kreise [aria-pressed=true]{color:var(--gold)}
+.kreise [aria-pressed=true] .kreis{border-color:var(--gold);box-shadow:0 0 44px #c4a8706b,inset 0 0 22px #c4a87026}
+.kreise input{width:112px;height:34px;margin:4px 0 0;accent-color:var(--gold)}
+.kreise [aria-pressed=false]+input{display:none}
+#klang-status{margin-top:26px;font-size:20px}
+.ruhe{min-height:58px;margin-top:10px}
+.stumm{background:none;border:1px solid #c4a87099;color:#ddcfae;padding:12px 28px;font-size:20px}
+@media(prefers-reduced-motion:no-preference){
+.kreise [aria-pressed=true] .kreis::before,.kreise [aria-pressed=true] .kreis::after{content:"";position:absolute;inset:-1px;border:1px solid #c4a87080;border-radius:50%;animation:welle 3.2s ease-out infinite;pointer-events:none}
+.kreise [aria-pressed=true] .kreis::after{animation-delay:1.6s}
+@keyframes welle{from{transform:scale(1);opacity:.9}to{transform:scale(1.4);opacity:0}}
+}
