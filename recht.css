@@ -1,0 +1,12 @@
+/* Impressum, Datenschutz, Widerruf */
+.recht-kopf{background:var(--gruen);padding:clamp(150px,15vw,230px) var(--rand) clamp(48px,6vw,90px)}
+.recht-kopf h1{font-size:clamp(42px,6vw,92px);line-height:1.05;font-weight:500;margin:0;hyphens:manual;overflow-wrap:anywhere}
+.recht{background:var(--papier);color:var(--tinte);padding:clamp(48px,6vw,90px) var(--rand) clamp(88px,9vw,150px)}
+.recht>*{max-width:34em}
+.recht h2{font-size:clamp(30px,2.6vw,40px);line-height:1.15;font-weight:500;margin:52px 0 14px;overflow-wrap:break-word}
+.recht h2:first-child{margin-top:0}
+.recht p{margin:0 0 16px}
+.recht a{overflow-wrap:anywhere}
+.recht{font-variant-numeric:lining-nums}
+.recht-ende{background:var(--gruen);padding:44px var(--rand) 52px}
+.recht-ende .fuss{margin-top:0}
