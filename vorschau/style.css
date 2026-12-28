@@ -54,30 +54,6 @@ h1{font-size:clamp(47px,min(7.4vw,13svh),124px);line-height:1;max-width:10.5em}
 .wer p{margin-top:26px;max-width:24em}
 .wer .gross{color:var(--gold)}
 
-/* 3 Was es gibt */
-.angebote{background:var(--papier);color:var(--tinte);padding-block:var(--luft)}
-.auftakt{display:grid;gap:28px;margin-bottom:clamp(64px,8vw,130px)}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,140px)}
-.buehne{background:#e6dfcf;display:grid;place-items:center;padding:clamp(40px,5vw,84px) 20px;margin-bottom:36px}
-.deckel{position:relative;width:min(66%,340px);aspect-ratio:900/1272;overflow:hidden;box-shadow:0 26px 50px -18px #16221b80;color:var(--creme)}
-.deckel img{height:100%;object-fit:cover;object-position:32% 50%}
-#album .deckel::after{content:"";position:absolute;inset:0;background:linear-gradient(#16221b66,#16221b33 40%,#16221be0)}
-.deckel p,.deckel span{position:absolute;z-index:1;left:9%;right:9%}
-.deckel p{bottom:21%;font-size:clamp(33px,3vw,43px);line-height:1}
-.deckel em{display:block}
-.deckel span{bottom:9%;font-size:18px}
-.fuer{color:var(--altgold);font-size:20px;font-weight:600;line-height:1.3;margin-bottom:14px}
-article h3+p{margin-top:22px}
-article b{font-weight:700}
-.kauf{margin:32px 0 26px}
-.kauf li{display:grid;grid-template-columns:5.6em 1fr auto;align-items:center;gap:14px;padding:18px 0;border-top:1px solid #cfc6b1}
-.kauf li:last-child{border-bottom:1px solid #cfc6b1}
-.preis{font-size:33px;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap}
-.kauf small{font-size:18px;line-height:1.25}
-.kauf .knopf{min-width:178px;padding-inline:18px}
-.kauf .voll{background:var(--gruen);color:var(--creme);border-color:var(--gruen)}
-.angebote .knopf:hover{background:#33493b;color:#fff;border-color:#33493b}
-article>.klein{margin-top:22px}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:15px 0;font-weight:600;line-height:1.3}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:26px;line-height:1;color:var(--altgold)}
@@ -184,3 +160,70 @@ form{flex-direction:column}
 }}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .ende em{color:#dfc48d}
+
+/* Hero wie im Oktober */
+.marke{color:var(--gold);font-style:italic;letter-spacing:.02em}
+.hero{position:relative;min-height:max(100svh,600px);display:grid;place-items:center;overflow:hidden;background:var(--tief);color:var(--creme);text-align:center}
+.bilder img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 45%}
+.bilder .zwei-t,.bilder .drei-t{opacity:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a120a8c,transparent 130px),linear-gradient(170deg,#0f1a1047,#0f1a1094 50%,#0f1a10d9)}
+.mitte{position:relative;z-index:1;padding:120px 24px 70px;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-style:italic;font-weight:400;font-size:clamp(64px,min(12.5vw,24svh),208px);line-height:.95;letter-spacing:-.025em;max-width:none;text-shadow:0 2px 40px #0004}
+.hero p{font-size:clamp(25px,2.4vw,36px);line-height:1.3;margin-top:clamp(26px,3vw,40px);text-wrap:balance}
+.rahmen{margin-top:clamp(40px,4.5vw,60px);min-width:216px;border-color:var(--gold);color:#e0c896;background:#16221b66;font-style:italic;font-size:24px;font-weight:500}
+.rahmen:hover{background:var(--gold);border-color:var(--gold);color:var(--tief)}
+.hero .wald{margin-top:16px;text-decoration:none;font-weight:500}
+.hero .wald::before{content:"";display:inline-block;width:9px;height:9px;margin-right:11px;border:1px solid var(--gold);border-radius:50%;vertical-align:.08em}
+.hero .wald[aria-pressed=true]::before{background:var(--gold)}
+
+.was{background:var(--papier);color:var(--tinte);padding-block:clamp(120px,15vw,240px);text-align:center}
+.was h2{font-size:clamp(46px,6.6vw,108px);max-width:11em;margin-inline:auto}
+.was em{color:#94733a}
+.was .gross{margin-top:30px;text-wrap:balance}
+.was ul{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(76px,9vw,140px)}
+.was li+li{border-left:1px solid #c4a87099}
+.was li a{display:block;height:100%;padding:12px clamp(18px,2.6vw,46px);text-decoration:none}
+.was strong{display:block;font-weight:400;font-size:clamp(31px,2.5vw,40px);line-height:1.1;margin-bottom:12px}
+.was li a:hover strong{color:#94733a}
+.was span{display:block;max-width:15em;margin-inline:auto;line-height:1.35}
+
+.stueck{display:grid;grid-template-columns:11fr 9fr;background:var(--papier);color:var(--tinte)}
+.stueck .bild{min-height:min(110vh,1050px);position:relative;overflow:hidden}
+.stueck .bild img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:34% 50%}
+.stueck .text{align-self:center;padding:var(--luft) var(--rand) var(--luft) clamp(36px,7vw,120px)}
+.stueck.dunkel{background:var(--gruen);color:var(--creme);grid-template-columns:9fr 11fr}
+.dunkel .text{grid-row:1;padding:var(--luft) clamp(36px,7vw,120px) var(--luft) var(--rand)}
+.dunkel .cover{grid-column:2;display:grid;place-items:center;background:var(--tief)}
+.dunkel .cover img{position:static;width:min(62%,460px);height:auto;box-shadow:0 40px 90px -20px #000a}
+.stueck h2{font-size:clamp(39px,3.7vw,62px);line-height:1.08}
+.name{font-style:italic;font-size:clamp(25px,1.9vw,30px);line-height:1.2;color:#86672f;margin-bottom:20px}
+.dunkel .name{color:var(--gold)}
+.stueck h2+p{margin-top:28px;max-width:26em}
+.fuer{margin-top:20px;font-weight:600}
+.kauf{margin:40px 0 26px}
+.kauf p{margin-top:18px;font-size:19px;line-height:1.45;max-width:27em}
+.knopf.voll{background:var(--gruen);border-color:var(--gruen);color:var(--creme)}
+.knopf.voll:hover{background:#33493b;border-color:#33493b}
+.stueck details{border-block:1px solid #c4a87099}
+.stueck details p{max-width:26em}
+
+@media(max-width:900px){
+.was ul{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+.was li a{padding:32px 0}
+.was li+li{border-left:0;border-top:1px solid #c4a87099}
+.stueck,.stueck.dunkel{grid-template-columns:minmax(0,1fr)}
+.stueck .bild,.dunkel .text,.dunkel .cover{grid-column:1;grid-row:auto}
+.stueck .bild{min-height:118vw}
+.dunkel .cover{padding:0}
+.dunkel .cover img{width:62%}
+.stueck .text,.dunkel .text{padding:64px var(--rand) 104px}
+.stueck .knopf{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+.bilder img{animation:naeher 30s ease-out both}
+.bilder .zwei-t{animation:naeher 30s ease-out both,zeigen 11s ease-in-out 6s both}
+.bilder .drei-t{animation:naeher 30s ease-out both,zeigen 11s ease-in-out 14s both}
+@keyframes naeher{from{scale:1.09}to{scale:1}}
+@keyframes zeigen{0%,100%{opacity:0}25%,75%{opacity:1}}
+}
+.knopf,.kauf{font-variant-numeric:lining-nums}
