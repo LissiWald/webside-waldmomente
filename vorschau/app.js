@@ -19,14 +19,18 @@ document.querySelectorAll('[data-klang]').forEach(knopf=>{
     pruefen();
   });
 });
-stumm.addEventListener('click',()=>{alle.forEach(k=>{k.ton.pause();k.knopf.setAttribute('aria-pressed','false')});status.textContent='Alle Klänge sind aus.';pruefen()});
+if(stumm)stumm.addEventListener('click',()=>{alle.forEach(k=>{k.ton.pause();k.knopf.setAttribute('aria-pressed','false')});status.textContent='Alle Klänge sind aus.';pruefen()});
 
-const film=document.querySelector('.klang video'),halt=document.querySelector('.film');
-let laeuft=!matchMedia('(prefers-reduced-motion: reduce)').matches,sichtbar=false;
-const filmStand=()=>{halt.textContent=laeuft?'Video anhalten':'Video abspielen';if(laeuft&&sichtbar)film.play().catch(()=>{});else film.pause()};
-new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;filmStand()}).observe(film);
-halt.addEventListener('click',()=>{laeuft=!laeuft;filmStand()});
+const wald=document.querySelector('.wald');
+if(wald){
+  const leise=['birds','wind'].map(n=>{const t=new Audio();t.preload='none';t.src='/klang/'+n+'.mp3';t.loop=true;t.volume=.5;return t});
+  wald.addEventListener('click',async()=>{
+    const an=wald.getAttribute('aria-pressed')!=='true';
+    if(an){try{await Promise.all(leise.map(t=>t.play()))}catch{leise.forEach(t=>t.pause());return}}else leise.forEach(t=>t.pause());
+    wald.setAttribute('aria-pressed',String(an));wald.textContent=an?'Wald ausschalten':'Wald anhören';
+  });
+}
 
 const wp=document.querySelector('#wp-form');
-wp.addEventListener('submit',()=>setTimeout(()=>{wp.hidden=true;document.querySelector('#wp-hinweis').hidden=true;document.querySelector('#wp-fertig').hidden=false},400));
+if(wp)wp.addEventListener('submit',()=>setTimeout(()=>{wp.hidden=true;document.querySelector('#wp-hinweis').hidden=true;document.querySelector('#wp-fertig').hidden=false},400));
 })();
