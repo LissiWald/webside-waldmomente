@@ -150,7 +150,7 @@ header nav.offen{display:flex}
 header nav a{padding:13px 0;font-size:23px}
 .auftakt,.lissi,.angebot,.workbook,.zwei,.koop-text,.fragen{grid-template-columns:minmax(0,1fr)}
 .einstieg{background:#121d17}.einstieg img{height:62%;object-position:50% 100%}.einstieg p{max-width:24em}
-.einstieg::after{background:linear-gradient(#0f1a14a6,transparent 16%),linear-gradient(transparent 40%,#121d17 62%)}
+.einstieg::after{background:linear-gradient(#0f1a14a6,transparent 16%),linear-gradient(transparent 47%,#121d17 62%)}
 .workbook figure{order:0}
 .workbook img{max-width:270px}
 .album{padding-top:0}
