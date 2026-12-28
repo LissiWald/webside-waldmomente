@@ -239,3 +239,26 @@ form{flex-direction:column}
 .kreise [aria-pressed=true] .kreis::after{animation-delay:1.6s}
 @keyframes welle{from{transform:scale(1);opacity:.9}to{transform:scale(1.4);opacity:0}}
 }
+
+/* Album und Lissis Text */
+.wer .zert{font-style:italic;color:var(--gold)}
+#album .cover{display:grid;place-items:center;background:#e4dcc9}
+.deckel{position:relative;width:min(62%,430px);aspect-ratio:900/1272;overflow:hidden;color:var(--creme);box-shadow:0 34px 70px -22px #16221ba6}
+.deckel::after{content:"";position:absolute;inset:0;background:linear-gradient(#16221b26,#16221b26 45%,#16221be6)}
+.stueck .deckel img{position:absolute;object-position:50% 50%}
+.deckel p,.deckel span{position:absolute;z-index:1;left:9%;right:6%}
+.deckel p{bottom:17%;font-size:clamp(33px,3.1vw,50px);line-height:1}
+.deckel em{display:block}
+.deckel span{bottom:8%;font-size:clamp(18px,1.4vw,21px)}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,3vw,48px)}
+.wahl>div{display:flex;flex-direction:column;border-top:1px solid var(--gold);padding-top:18px}
+.wahl p{margin:0 0 20px}
+.wahl .was-du{font-size:21px;font-weight:600;margin:0}
+.wahl .preis{font-size:clamp(44px,3.6vw,58px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 10px}
+.wahl .knopf{margin-top:auto;width:100%;padding-inline:12px}
+@media(max-width:900px){.stueck .deckel{width:62%}}
+@media(max-width:430px){.wahl{gap:0 18px}.wahl .knopf{font-size:19px}}
+#album .cover{background:var(--tief)}
+#album .cover::before{content:"";position:absolute;inset:-60px;background:url(bilder/album.webp) center/cover;filter:blur(26px) brightness(.5)}
+#album .deckel{box-shadow:0 40px 90px -16px #000c}
+@media(min-width:901px){.wer{align-items:stretch}.wer .text{align-self:center}.wer picture{position:relative;min-height:min(108vh,1100px)}.wer img{position:absolute;inset:0;height:100%}}
