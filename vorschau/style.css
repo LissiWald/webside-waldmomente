@@ -260,3 +260,12 @@ form{flex-direction:column}
 .wege{grid-template-columns:1fr;gap:72px;margin-top:64px}
 .wege .knopf{width:100%}
 }
+
+/* Fragen in drei Gruppen */
+.fragen h2 em{color:#86672f}
+.fragen h3{font-style:italic;font-weight:400;font-size:clamp(26px,2vw,31px);line-height:1.2;color:#86672f;margin:56px 0 18px}
+.fragen h3:first-child{margin-top:0}
+.fragen details p{max-width:27em}
+.fragen details a{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:901px){.fragen>h2{position:sticky;top:80px}}
+.fragen summary{text-wrap:balance}
