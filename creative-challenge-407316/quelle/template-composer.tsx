@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from "react";
+import {fontsReady} from "./schriften";
 import {shareOrDownload} from "./store";
 
 export type TemplateStyle="serif"|"handwritten"|"modern";
@@ -14,9 +15,9 @@ const inks:Record<Ink,{hex:string;name:string}>={creme:{hex:"#F6F2E7",name:"Crem
 const weightNames:Record<Weight,string>={duenn:"Dünn",mittel:"Mittel",dick:"Dick"};
 const W=1080,H=1350;
 const palettes:Record<TemplateColor,{bg:string;name:string}>={creme:{bg:"#FDFBF7",name:"Hell"},gruen:{bg:"#294232",name:"Grün"},grau:{bg:"#404441",name:"Grau"},braun:{bg:"#694F3E",name:"Braun"},foto:{bg:"#294232",name:"Mein Foto"}};
-const layouts:Record<TemplateStyle,{name:string;web:string;weights:Record<Weight,number>;standard:Weight;start:number;middle:number;end:number}>={serif:{name:"Klassisch",web:"WM Lora",weights:{duenn:400,mittel:550,dick:700},standard:"dick",start:112,middle:90,end:108},handwritten:{name:"Handschrift",web:"WM Caveat",weights:{duenn:400,mittel:550,dick:700},standard:"duenn",start:142,middle:115,end:139},modern:{name:"Modern",web:"WM Montserrat",weights:{duenn:300,mittel:400,dick:700},standard:"mittel",start:112,middle:91,end:106}};
+const layouts:Record<TemplateStyle,{name:string;web:string;standard:Weight;start:number;middle:number;end:number}>={serif:{name:"Klassisch",web:"WM Lora",standard:"dick",start:112,middle:90,end:108},handwritten:{name:"Handschrift",web:"WM Caveat",standard:"duenn",start:142,middle:115,end:139},modern:{name:"Modern",web:"WM Montserrat",standard:"mittel",start:112,middle:91,end:106}};
 export const weightOf=(d:DesignChoice)=>d.weight||layouts[d.style].standard;
-const cssWeight=(d:DesignChoice)=>String(layouts[d.style].weights[weightOf(d)]);
+const fontOf=(d:DesignChoice,w:Weight=weightOf(d))=>"'"+layouts[d.style].web+" "+w+"'";
 export const inkOf=(d:DesignChoice):Ink=>d.ink||((d.color==="foto"?d.veil==="hell":d.color==="creme")?"schwarz":"creme");
 const rgb=(hex:string)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
 const lum=(c:number[])=>{const [r,g,b]=c.map(v=>{const x=v/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -51,26 +52,25 @@ function getBox(ctx:CanvasRenderingContext2D,text:string,i:number,count:number,d
  const start=style==="serif"?230:style==="handwritten"?435:135;
  const maxH=style==="serif"?810:style==="handwritten"?660:980;
  let size=first?f.start:last?f.end:f.middle,lines:string[]=[];
- for(;size>=25;size-=2){ctx.font=cssWeight(d)+" "+size+"px '"+f.web+"'"; lines=wrap(ctx,text,w);if(lines.length*size*1.25<=maxH)break;}
+ for(;size>=25;size-=2){ctx.font=size+"px "+fontOf(d); lines=wrap(ctx,text,w);if(lines.length*size*1.25<=maxH)break;}
  const leading=size*1.25,h=lines.length*leading;
  const y=style==="serif"?(H-h)/2:style==="handwritten"?Math.max(start,1110-h):start;
  return {x,y,w,h,size,lines,align:style==="serif"?"center":"left",leading};
 }
 function loadImage(data:string):Promise<HTMLImageElement>{return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=data})}
-async function readyFonts(d:DesignChoice){await Promise.all([document.fonts.load(cssWeight(d)+" 100px '"+layouts[d.style].web+"'"),document.fonts.load("400 30px 'WM Montserrat'")]);}
 function displayText(text:string,i:number,count:number){return text.trim()|| (i===0?"Hier steht dein Hook":i===count-1?"Hier steht deine Auflösung":"Ein Gedanke pro Slide")}
 function draw(canvas:HTMLCanvasElement,d:DesignChoice,text:string,i:number,count:number,photo:HTMLImageElement|null){
  canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Bildexport nicht verfügbar");
- const p=palettes[d.color],f=layouts[d.style];
+ const p=palettes[d.color];
  ctx.fillStyle=p.bg;ctx.fillRect(0,0,W,H);
  if(d.color==="foto"&&photo){ctx.drawImage(photo,0,0,W,H);ctx.globalAlpha=d.strength/100;ctx.fillStyle=veils[d.veil].hex;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
- ctx.fillStyle=inks[inkOf(d)].hex;const box=getBox(ctx,text,i,count,d);ctx.font=cssWeight(d)+" "+box.size+"px '"+f.web+"'";
+ ctx.fillStyle=inks[inkOf(d)].hex;const box=getBox(ctx,text,i,count,d);ctx.font=box.size+"px "+fontOf(d);
  ctx.textBaseline="middle";ctx.textAlign=box.align;const x=box.align==="center"?W/2:box.x;
  box.lines.forEach((s,j)=>ctx.fillText(s,x,box.y+box.leading*(j+.5)));
  const top=d.style==="modern"?false:i!==count-1;
  const meta=i===0||i===count-1?(d.handle.trim()?(d.handle.trim().startsWith("@")?d.handle.trim():"@"+d.handle.trim()):"@deinaccount"):String(i+1);
- ctx.font="400 30px 'WM Montserrat'";ctx.textAlign=d.style==="serif"?"center":"left";ctx.fillText(meta,d.style==="serif"?W/2:100,top?112:1235);
+ ctx.font="30px 'WM Montserrat mittel'";ctx.textAlign=d.style==="serif"?"center":"left";ctx.fillText(meta,d.style==="serif"?W/2:100,top?112:1235);
 }
 const png=(canvas:HTMLCanvasElement)=>new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("Bild konnte nicht erstellt werden")),"image/png"));
 
@@ -87,7 +87,7 @@ export function BackgroundChoice({design,onChange}:{design:DesignChoice;onChange
 export function TypeChoice({design,onChange}:{design:DesignChoice;onChange:Change}){
  return <><h4>Schriftfarbe</h4><div className="swatches">{(Object.keys(inks) as Ink[]).map(k=><button type="button" className="swatch" aria-pressed={inkOf(design)===k} key={k} onClick={()=>onChange({...design,ink:k})}><span style={{background:inks[k].hex}}/>{inks[k].name}</button>)}</div>
  {hardToRead(design)&&<p className="read-warning" role="status">Diese Schriftfarbe ist auf dem Hintergrund schwer zu lesen. Nimm eine hellere oder dunklere{design.color==="foto"?" oder mach den Schleier dichter":""}.</p>}
- <h4>Schriftdicke</h4><div className="weights">{(Object.keys(weightNames) as Weight[]).map(w=><button type="button" key={w} aria-pressed={weightOf(design)===w} style={{fontFamily:"'"+layouts[design.style].web+"'",fontWeight:layouts[design.style].weights[w]}} onClick={()=>onChange({...design,weight:w})}>{weightNames[w]}</button>)}</div></>
+ <h4>Schriftdicke</h4><div className="weights">{(Object.keys(weightNames) as Weight[]).map(w=><button type="button" key={w} aria-pressed={weightOf(design)===w} style={{fontFamily:fontOf(design,w)}} onClick={()=>onChange({...design,weight:w})}>{weightNames[w]}</button>)}</div></>
 }
 
 /** Fotos werden passend auf 1080 × 1350 zugeschnitten. */
@@ -103,7 +103,7 @@ type DeckProps={design:DesignChoice;slides:string[];index:number;photos:string[]
 export function SlidePreview({design,slides,index,photos,onIndex}:DeckProps&{onIndex:(i:number)=>void}){
  const ref=useRef<HTMLCanvasElement|null>(null),[error,setError]=useState("");
  const own=photoFor(photos,index),photo=own||"vorlagen/beispielfoto.webp",text=displayText(slides[index]||"",index,slides.length);
- useEffect(()=>{let active=true;(async()=>{try{await readyFonts(design);const img=design.color==="foto"?await loadImage(photo):null;if(active&&ref.current){draw(ref.current,design,text,index,slides.length,img);setError("");}}catch{if(active)setError("Die Vorschau lädt gerade nicht. Lade die Seite neu.")}})();return()=>{active=false}},[JSON.stringify(design),text,index,slides.length,photo]);
+ useEffect(()=>{let active=true;(async()=>{try{await fontsReady;const img=design.color==="foto"?await loadImage(photo):null;if(active&&ref.current){draw(ref.current,design,text,index,slides.length,img);setError("");}}catch{if(active)setError("Die Vorschau lädt gerade nicht. Lade die Seite neu.")}})();return()=>{active=false}},[JSON.stringify(design),text,index,slides.length,photo]);
  return <div className="slide-preview"><canvas ref={ref} className="finished-slide" width={W} height={H} role="img" aria-label={"Vorschau Slide "+(index+1)+": "+text}/><div className="preview-side"><b>Slide {index+1} von {slides.length}</b><div className="demo-dots">{slides.map((_,i)=><button type="button" className={index===i?"active":""} key={i} aria-label={"Vorschau Slide "+(i+1)} onClick={()=>onIndex(i)}>{i+1}</button>)}</div>{design.color==="foto"&&!own&&<small>Das ist ein Beispielfoto. Deins setzt du in Schritt 4 ein.</small>}{error&&<small role="alert">{error}</small>}</div></div>
 }
 export function SaveBox({design,slides,index,photos}:DeckProps){
@@ -112,7 +112,7 @@ export function SaveBox({design,slides,index,photos}:DeckProps){
  async function run(kind:"one"|"all"){
   if(busy)return;setBusy(true);setStatus("");
   try{
-   await readyFonts(design);const c=document.createElement("canvas"),files:File[]=[];
+   await fontsReady;const c=document.createElement("canvas"),files:File[]=[];
    for(const i of kind==="one"?[index]:slides.map((_,i)=>i)){draw(c,design,slides[i],i,slides.length,design.color==="foto"?await loadImage(photoFor(photos,i)):null);files.push(new File([await png(c)],"Karussell_"+String(i+1).padStart(2,"0")+".png",{type:"image/png"}));}
    const r=await shareOrDownload(files,async()=>{const {default:JSZip}=await import("jszip");const zip=new JSZip();for(const f of files)zip.file(f.name,await f.arrayBuffer());return new File([await zip.generateAsync({type:"blob"})],"WALDMOMENTE_Karussell.zip",{type:"application/zip"});});
    if(r==="saved")setStatus(kind==="one"?"Das Bild liegt in deinen Downloads.":"Alle Bilder liegen nummeriert in einer ZIP-Datei in deinen Downloads.");
