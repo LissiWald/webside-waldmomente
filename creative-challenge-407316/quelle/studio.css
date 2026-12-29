@@ -84,3 +84,4 @@ body{font-variant-numeric:lining-nums}@media(max-width:760px){.builder-preview{w
 @media(max-width:1050px){.anatomy-row{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.welcome{grid-template-columns:1fr}.welcome-video{justify-self:start;max-width:300px}.anatomy-row{gap:22px 14px}.talking{grid-template-columns:1fr}.talking .film{max-width:240px}.music dl>div{grid-template-columns:64px minmax(0,1fr);gap:12px}.viral{margin-left:-15px;margin-right:-15px}}
 .talking p+p{margin-top:12px}.talking h3{margin-top:22px}.music h2+p{margin-top:12px}.music small{display:block;margin-top:12px;color:#59645b}
+.welcome .welcome-lead{font:400 clamp(1.7rem,2.7vw,2.3rem)/1.15 var(--serif);color:#f0ece2;margin-bottom:16px}.welcome-lead~p{color:#cfd3c5;font-size:1.1rem;max-width:28em}.welcome-lead~p+p{margin-top:12px}
