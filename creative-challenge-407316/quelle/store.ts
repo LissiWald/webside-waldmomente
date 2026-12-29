@@ -51,9 +51,10 @@ export const studioFile=(s:Studio)=>new File([toFileText(s)],"Creative_Challenge
 
 export function download(blob:Blob,name:string){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30_000);}
 /** Am Handy öffnet sich das Teilen-Menü (Fotos sichern, WhatsApp, Mail), am Computer wird gespeichert. */
-export async function shareOrDownload(file:File):Promise<"shared"|"saved"|"cancelled">{
- if(matchMedia("(pointer: coarse)").matches&&navigator.canShare?.({files:[file]})){
-  try{await navigator.share({files:[file]});return "shared";}catch(e){if((e as Error).name==="AbortError")return "cancelled";}
+export async function shareOrDownload(files:File[],bundle?:()=>Promise<File>):Promise<"shared"|"saved"|"cancelled">{
+ if(matchMedia("(pointer: coarse)").matches&&navigator.canShare?.({files})){
+  try{await navigator.share({files});return "shared";}catch(e){if((e as Error).name==="AbortError")return "cancelled";}
  }
+ const file=files.length>1&&bundle?await bundle():files[0];
  download(file,file.name);return "saved";
 }

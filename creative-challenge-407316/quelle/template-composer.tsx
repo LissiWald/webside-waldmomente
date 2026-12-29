@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {download,shareOrDownload} from "./store";
+import {shareOrDownload} from "./store";
 
 export type TemplateStyle="serif"|"handwritten"|"modern";
 export type TemplateColor="creme"|"grau"|"braun"|"gruen"|"foto";
@@ -64,36 +64,34 @@ export function TemplateChoices({design,onChange}:{design:DesignChoice;onChange:
  return <div className="template-picker"><h3>1. Fertige Vorlage auswählen</h3><div className="fixed-layouts">{(Object.keys(layouts) as TemplateStyle[]).map((style)=><button type="button" className={"layout-option "+(design.style===style?"selected":"")} key={style} aria-pressed={design.style===style} onClick={()=>onChange({...design,style})}><div className={"layout-thumb "+style}><span className="layout-handle">@deinaccount</span><strong>Hier steht<br/>dein Hook</strong></div><b>{layouts[style].name}</b><small>{design.style===style?"Ausgewählt":"Vorlage wählen"}</small></button>)}</div><h3>2. Farbe auswählen</h3><div className="preset-colors">{(Object.keys(palettes) as TemplateColor[]).map(c=><button type="button" className={"preset-color "+(design.color===c?"selected":"")} aria-pressed={design.color===c} key={c} onClick={()=>onChange({...design,color:c})}><span style={{background:palettes[c].bg,color:palettes[c].fg}}>{c==="foto"?"◫":"Aa"}</span>{palettes[c].name}</button>)}</div><label htmlFor="design-handle">Dein Instagram-Name</label><input id="design-handle" placeholder="@deinaccount" value={design.handle} maxLength={40} onChange={e=>onChange({...design,handle:e.target.value})}/></div>
 }
 
-export default function TemplateComposer({design,slides,index,onIndex}:{design:DesignChoice;slides:string[];index:number;onIndex:(i:number)=>void}){
+export default function TemplateComposer({design,slides,index,onIndex,photos,onPhoto}:{design:DesignChoice;slides:string[];index:number;onIndex:(i:number)=>void;photos:string[];onPhoto:(i:number,data:string)=>void}){
  const ref=useRef<HTMLCanvasElement|null>(null);
- const [photo,setPhoto]=useState<string>(""),[status,setStatus]=useState(""),[busy,setBusy]=useState(false),[ready,setReady]=useState(false);
+ const [status,setStatus]=useState(""),[busy,setBusy]=useState(false),[ready,setReady]=useState(false);
  const complete=slides.every(s=>s.trim());
+ // Slides ohne eigenes Foto bekommen das erste vorhandene.
+ const photoFor=(i:number)=>photos[i]||photos.find(Boolean)||"",photo=photoFor(index);
+ const photoImage=(i:number)=>design.color==="foto"&&photoFor(i)?loadImage(photoFor(i)):Promise.resolve(null);
  const photoMissing=design.color==="foto"&&!photo;
- useEffect(()=>{let active=true;setReady(false);(async()=>{try{await readyFonts();const img=photo&&design.color==="foto"?await loadImage(photo):null;if(active&&ref.current){draw(ref.current,design,displayText(slides[index]||"",index,slides.length),index,slides.length,img);setReady(true)}}catch{if(active)setStatus("Die Vorschau konnte nicht geladen werden. Bitte erneut versuchen.")}})();return()=>{active=false}},[design,slides,index,photo]);
- async function choosePhoto(file?:File){if(!file)return;if(!file.type.startsWith("image/")){setStatus("Bitte eine Bilddatei auswählen.");return;}try{const url=URL.createObjectURL(file);let image;try{image=await loadImage(url)}finally{URL.revokeObjectURL(url)}const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d")!;const scale=Math.max(W/image.width,H/image.height);ctx.drawImage(image,(W-image.width*scale)/2,(H-image.height*scale)/2,image.width*scale,image.height*scale);setPhoto(c.toDataURL("image/jpeg",.92));setStatus("Foto eingesetzt. Der Schleier liegt automatisch über dem Foto.");}catch{setStatus("Dieses Bild konnte nicht geöffnet werden. Versuche ein JPG oder PNG.")}}
- async function run(kind:"one"|"zip"|"pptx"){if(busy)return;setBusy(true);setStatus("");try{await readyFonts();const image=photo&&design.color==="foto"?await loadImage(photo):null;const c=document.createElement("canvas");if(kind==="one"){draw(c,design,slides[index],index,slides.length,image);const r=await shareOrDownload(new File([await png(c)],"Karussell_"+String(index+1).padStart(2,"0")+".png",{type:"image/png"}));if(r==="cancelled")return;}else if(kind==="zip"){const {default:JSZip}=await import("jszip");const zip=new JSZip();for(let i=0;i<slides.length;i++){draw(c,design,slides[i],i,slides.length,image);zip.file("Slide_"+String(i+1).padStart(2,"0")+".png",await png(c))}download(await zip.generateAsync({type:"blob"}),"WALDMOMENTE_Karussell.zip");}else{
- const {default:PptxGenJS}=await import("pptxgenjs");const ppt=new PptxGenJS();ppt.defineLayout({name:"CAROUSEL",width:8,height:10});ppt.layout="CAROUSEL";ppt.author="WALDMOMENTE Creative Studio";ppt.title="Mein Karussell";
- const unit=8/W;const p=palettes[design.color],f=layouts[design.style];
- for(let i=0;i<slides.length;i++){
-  const page=ppt.addSlide();page.background={color:p.bg.slice(1)};
-  if(design.color==="foto"&&photo){page.addImage({data:photo,x:0,y:0,w:8,h:10});page.addShape(ppt.ShapeType.rect,{x:0,y:0,w:8,h:10,line:{transparency:100},fill:{color:"F6F2E7",transparency:52}})}
-  const {box,meta,top}=draw(c,design,slides[i],i,slides.length,image);
-  page.addText(box.lines.join("\n"),{x:box.x*unit,y:box.y*unit,w:box.w*unit,h:Math.min(10-box.y*unit,box.h*unit+.1),margin:0,fontFace:f.ppt,bold:f.weight==="700",fontSize:box.size*unit*72,color:p.fg.slice(1),align:box.align,valign:"middle",lineSpacingMultiple:110,breakLine:false});
-  page.addText(meta,{x:design.style==="serif"?0:100*unit,w:design.style==="serif"?8:880*unit,y:(top?85:1208)*unit,h:54*unit,margin:0,fontFace:"Montserrat",fontSize:30*unit*72,color:p.fg.slice(1),align:design.style==="serif"?"center":"left",valign:"middle"});
+ useEffect(()=>{let active=true;setReady(false);(async()=>{try{await readyFonts();const img=await photoImage(index);if(active&&ref.current){draw(ref.current,design,displayText(slides[index]||"",index,slides.length),index,slides.length,img);setReady(true)}}catch{if(active)setStatus("Die Vorschau konnte nicht geladen werden. Bitte erneut versuchen.")}})();return()=>{active=false}},[design,slides,index,photo]);
+ async function choosePhoto(file?:File){if(!file)return;if(!file.type.startsWith("image/")){setStatus("Bitte eine Bilddatei auswählen.");return;}try{const url=URL.createObjectURL(file);let image;try{image=await loadImage(url)}finally{URL.revokeObjectURL(url)}const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d")!;const scale=Math.max(W/image.width,H/image.height);ctx.drawImage(image,(W-image.width*scale)/2,(H-image.height*scale)/2,image.width*scale,image.height*scale);onPhoto(index,c.toDataURL("image/jpeg",.92));setStatus("Foto auf Slide "+(index+1)+" eingesetzt. Der Schleier liegt automatisch darüber.");}catch{setStatus("Dieses Bild konnte nicht geöffnet werden. Versuche ein JPG oder PNG.")}}
+ async function run(kind:"one"|"all"){
+  if(busy)return;setBusy(true);setStatus("");
+  try{
+   await readyFonts();const c=document.createElement("canvas"),files:File[]=[];
+   for(const i of kind==="one"?[index]:slides.map((_,i)=>i)){draw(c,design,slides[i],i,slides.length,await photoImage(i));files.push(new File([await png(c)],"Karussell_"+String(i+1).padStart(2,"0")+".png",{type:"image/png"}));}
+   const r=await shareOrDownload(files,async()=>{const {default:JSZip}=await import("jszip");const zip=new JSZip();for(const f of files)zip.file(f.name,await f.arrayBuffer());return new File([await zip.generateAsync({type:"blob"})],"WALDMOMENTE_Karussell.zip",{type:"application/zip"});});
+   if(r==="saved")setStatus(kind==="one"?"Das Bild liegt in deinen Downloads.":"Alle Bilder liegen nummeriert in einer ZIP-Datei in deinen Downloads.");
+  }catch(e){setStatus("Speichern hat nicht geklappt. Bitte erneut versuchen. "+(e instanceof Error?e.message:""))}finally{setBusy(false)}
  }
- const blob=await ppt.write({outputType:"blob"}) as Blob;download(blob,"WALDMOMENTE_Karussell_Canva.pptx");
- }setStatus(kind==="pptx"?"Canva-Datei erstellt. Lade sie am Computer auf der Canva-Startseite hoch.":kind==="zip"?"Alle Slides sind als nummerierte PNGs in der ZIP-Datei.":"Slide als PNG erstellt.");}catch(e){setStatus("Der Export hat nicht geklappt. Bitte erneut versuchen. "+(e instanceof Error?e.message:""))}finally{setBusy(false)}}
  return <div className="composer-preview">
  <h3>Dein fertiges Karussell</h3><p className="small-text">Die Texte sitzen bereits an der richtigen Stelle. Tippe auf die Seitenzahlen, um durchzublättern.</p>
- {design.color==="foto"&&<div className="photo-pick"><label htmlFor="design-photo">Eigenes Foto für die gesamte Serie</label><input id="design-photo" type="file" accept="image/*" onChange={e=>choosePhoto(e.target.files?.[0])}/>{photo&&<button className="btn outline small" onClick={()=>setPhoto("")}>Foto entfernen</button>}<small>Der Schleier wird automatisch eingesetzt. Das Foto bleibt nur in dieser Sitzung; lade es beim nächsten Öffnen erneut.</small></div>}
+ {design.color==="foto"&&<div className="photo-pick"><label htmlFor="design-photo">Eigenes Foto für Slide {index+1}</label><input id="design-photo" type="file" accept="image/*" key={index} onChange={e=>choosePhoto(e.target.files?.[0])}/>{photos[index]&&<button className="btn outline small" onClick={()=>onPhoto(index,"")}>Foto entfernen</button>}<small>Slides ohne eigenes Foto bekommen dein erstes. Fotos werden nicht gespeichert. Setze sie ein, wenn du dein Karussell fertig machst, und speichere danach gleich die Bilder.</small></div>}
  <canvas ref={ref} className="finished-slide" width={W} height={H} role="img" aria-label={"Vorschau Slide "+(index+1)+": "+displayText(slides[index]||"",index,slides.length)}/>
  <div className="demo-dots">{slides.map((_,i)=><button className={index===i?"active":""} key={i} aria-label={"Vorschau Slide "+(i+1)} onClick={()=>onIndex(i)}>{i+1}</button>)}</div>
- <div className="export-box"><strong>{slides.filter(s=>s.trim()).length} von {slides.length} Slides ausgefüllt</strong>{!complete&&<small>Fülle alle Texte aus, um die ganze Serie zu exportieren.</small>}{photoMissing&&<small>Lade ein Foto hoch, um den Schleier zu verwenden.</small>}
- <button type="button" className="btn" disabled={busy||!complete||photoMissing||!ready} onClick={()=>run("pptx")}>{busy?"Export läuft …":"Fertiges Karussell für Canva herunterladen"}</button>
- <small>Bearbeitbare Textfelder in einer PPTX-Datei. Am Computer in Canva importieren. Canva kann Schriftarten beim Import ersetzen.</small>
- <button type="button" className="btn outline" disabled={busy||!slides[index]?.trim()||photoMissing||!ready} onClick={()=>run("one")}>Aktuellen Slide als PNG speichern</button>
- <button type="button" className="btn outline" disabled={busy||!complete||photoMissing||!ready} onClick={()=>run("zip")}>Alle Slides als PNG (ZIP)</button>
- <small>Die PNGs sind direkt verwendbar, aber der Text darin ist nicht mehr bearbeitbar. Auf dem Handy kannst du die Bilder auch einzeln speichern.</small>
+ <div className="export-box"><strong>{slides.filter(s=>s.trim()).length} von {slides.length} Slides ausgefüllt</strong>{!complete&&<small>Fülle alle Texte aus, um die ganze Serie zu speichern.</small>}{photoMissing&&<small>Lade ein Foto hoch, um den Schleier zu verwenden.</small>}
+ <button type="button" className="btn" disabled={busy||!complete||photoMissing||!ready} onClick={()=>run("all")}>{busy?"Wird gespeichert …":"Alle Slides als Bilder speichern"}</button>
+ <button type="button" className="btn outline" disabled={busy||!slides[index]?.trim()||photoMissing||!ready} onClick={()=>run("one")}>Nur diesen Slide speichern</button>
+ <small>Leg danach bei Instagram einen neuen Beitrag an und wähle die Bilder in der richtigen Reihenfolge aus.</small>
  {status&&<p role="status" className="save-info">{status}</p>}</div>
  </div>
 }

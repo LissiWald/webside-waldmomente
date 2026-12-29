@@ -47,3 +47,4 @@
 .file-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;padding:0!important}
 .file-button:focus-within{outline:3px solid #c5aa70;outline-offset:3px}
 .hero-design .paper-words{font-size:clamp(1rem,2vw,1.8rem);line-height:1.15}
+.hand-in{padding:26px;margin-top:20px;border-left:4px solid var(--gold)}.hand-in .btn{margin-top:16px}.day-info .hand-in-tag{color:#7a5f2c;font-weight:650}
