@@ -86,3 +86,5 @@ body{font-variant-numeric:lining-nums}@media(max-width:760px){.builder-preview{w
 .moving{scroll-margin-top:90px;border-top:1px solid #b9b49f;border-bottom:1px solid #b9b49f;padding:30px 0;margin:34px 0}.moving ol{margin:12px 0 16px;padding-left:1.3em;max-width:44em}.moving li+li{margin-top:9px}
 .term-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.text-button.inline{display:inline;margin:0;padding:0;text-decoration:underline}
 @media(max-width:1100px){.term-grid.four{grid-template-columns:1fr 1fr}}@media(max-width:480px){.term-grid.four{grid-template-columns:1fr}}
+.count-pick{background:#e6ecdf;border:1px solid #d3ddc9;border-radius:8px;padding:18px;margin:14px 0 18px}.count-pick>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.count-pick button{width:42px;height:42px;border-radius:50%;border:1px solid #9fae97;background:#fffefa;color:#1e2e24;font:inherit;font-size:1rem;cursor:pointer}.count-pick button:hover{border-color:#1e2e24}.count-pick button.active{background:#1e2e24;border-color:#1e2e24;color:#f0ece2}
+.example-note{margin-top:16px}
