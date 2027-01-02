@@ -2,7 +2,9 @@
 // Eine Textdatei dient gleichzeitig als Sicherung, zum Gerätewechsel und zum Schicken an Lissi.
 import {days} from "./curriculum";
 export type Entry={day:number;completed:boolean;answer:string;notes:string;updatedAt?:string};
-export type Profile={name:string;handle:string;idea:string};
+export type Profile={name:string;handle:string;idea:string;start:string[]};
+/** Fragen unter „Dein Ausgangspunkt“. Die Antworten liegen in profile.start in derselben Reihenfolge, deshalb nur hinten ergänzen. */
+export const startQuestions=["Was machst du beruflich oder mit deinem Account?","Womit kennst du dich richtig gut aus?","Was soll dein Account 2027 für dich erreichen?","Welcher Beitrag von dir hat gut funktioniert? (Link oder kurze Beschreibung)","Welcher hat nicht funktioniert?","Wo hängst du meistens: Idee, Text, Gestaltung oder Veröffentlichen?","Hast du schon einmal ein Karussell gebaut?","Wie möchtest du meine Rückmeldung: behutsam oder direkt?"];
 export type Studio={id:string;profile:Profile;entries:Entry[]};
 export type Participant=Studio&{sentAt:string;adminNote:string;feedback:string};
 
@@ -10,21 +12,21 @@ const KEY="wm-creative-challenge-2027",LEAD_KEY="wm-creative-challenge-2027-leit
 const MARK="STUDIO-DATEN (bitte nicht verändern): ";
 const str=(s:unknown,n=16000)=>typeof s==="string"?s.slice(0,n):"";
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
-const fresh=():Studio=>({id:newId(),profile:{name:"",handle:"",idea:""},entries:[]});
+const fresh=():Studio=>({id:newId(),profile:{name:"",handle:"",idea:"",start:startQuestions.map(()=>"")},entries:[]});
 
 function clean(raw:any):Studio{
  const seen=new Map<number,Entry>();
  for(const e of Array.isArray(raw?.entries)?raw.entries:[]){
   if(Number.isInteger(e?.day)&&e.day>=0&&e.day<=12)seen.set(e.day,{day:e.day,completed:e.completed===true,answer:str(e.answer),notes:str(e.notes),updatedAt:str(e.updatedAt,40)});
  }
- return {id:str(raw?.id,60)||newId(),profile:{name:str(raw?.profile?.name,100),handle:str(raw?.profile?.handle,100),idea:str(raw?.profile?.idea)},entries:[...seen.values()]};
+ return {id:str(raw?.id,60)||newId(),profile:{name:str(raw?.profile?.name,100),handle:str(raw?.profile?.handle,100),idea:str(raw?.profile?.idea),start:startQuestions.map((_,i)=>str(raw?.profile?.start?.[i]))},entries:[...seen.values()]};
 }
 export function loadStudio():Studio{try{const s=localStorage.getItem(KEY);return s?clean(JSON.parse(s)):fresh();}catch{return fresh();}}
 function store(key:string,value:unknown):boolean{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
 export const saveStudio=(s:Studio)=>store(KEY,s);
 export const saveLead=(p:Participant[])=>store(LEAD_KEY,p);
 export function loadLead():Participant[]{try{const v=JSON.parse(localStorage.getItem(LEAD_KEY)||"[]");return Array.isArray(v)?v.map(p=>({...clean(p),sentAt:str(p.sentAt,40),adminNote:str(p.adminNote),feedback:str(p.feedback)})):[];}catch{return [];}}
-export const hasContent=(s:Studio)=>Boolean(s.profile.name||s.profile.handle||s.profile.idea||s.entries.length);
+export const hasContent=(s:Studio)=>Boolean(s.profile.name||s.profile.handle||s.profile.idea||s.profile.start.some(Boolean)||s.entries.length);
 
 export type Deck={theme:string;audience:string;slides:string[];imageNotes:string};
 export function readDeck(e?:Entry):Deck|null{
@@ -41,6 +43,7 @@ export function toFileText(s:Studio,today?:number):string{
   if(today>=9)slides();
   out.push("ALLES VON VORHER","");
  }
+ if(s.profile.start.some(x=>x.trim())){out.push("MEIN AUSGANGSPUNKT");startQuestions.forEach((q,i)=>out.push((i+1)+". "+q,s.profile.start[i].trim()||"(noch offen)"));out.push("");}
  if(s.profile.idea)out.push("MEINE KARUSSELLIDEE",s.profile.idea,"");
  days.forEach((_,i)=>{if(i!==today)day(i)});
  if(today===undefined||today<9)slides();
