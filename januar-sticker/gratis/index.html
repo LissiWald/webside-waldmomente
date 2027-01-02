@@ -8,7 +8,7 @@
 body{margin:0;background:#f8f5ee;color:var(--green);font:15px system-ui,-apple-system,sans-serif}
 main{max-width:1050px;margin:auto;padding:28px 16px 40px}header{text-align:center;margin:0 0 25px}
 .brand{font-size:13px;letter-spacing:4px}h1{font:400 clamp(40px,7vw,72px)/1 Cormorant,Georgia,serif;margin:18px 0 9px}h1 i{color:var(--gold)}
-header p{font-size:15px;margin:12px auto;max-width:520px;line-height:1.55}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 15px}
+header p{font-size:15px;margin:12px auto;max-width:520px;line-height:1.55}.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 0 15px;justify-content:center}
 .tab{padding:10px 14px;border:1px solid var(--line);border-radius:24px;background:transparent;color:var(--green);font:inherit;white-space:nowrap;cursor:pointer}.tab.active{background:var(--green);color:white;border-color:var(--green)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}.sticker{display:flex;flex-direction:column;gap:8px;padding:8px;background:#fffdf8;border:1px solid var(--line);border-radius:12px}
 .sticker img{display:block;width:100%;height:160px;object-fit:contain;background:var(--paper);border-radius:7px;padding:12px}.sticker.dark img{background:#263b2d}.save{border:0;border-radius:7px;background:var(--green);color:white;display:block;text-align:center;padding:11px 6px;text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}.open{font-size:12px;color:#625f55;text-align:center;padding:4px}
@@ -16,15 +16,16 @@ footer{margin-top:32px;text-align:center;color:#706b5f;font-size:12px}.note{font
 footer a{color:inherit;display:inline-block;padding:6px 0}
 @media(max-width:500px){main{padding:19px 10px 28px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sticker{padding:6px}.sticker img{height:125px}.tab{font-size:12px;padding:9px 10px}.brand{font-size:11px}header p{font-size:14px}}
 </style></head>
-<body><main><header><div class="brand">WALDMOMENTE</div><h1>Dein <i>Januarwald.</i></h1><p>20 einzelne Waldsticker. Wähle dein Motiv und speichere es als transparentes PNG für deine Story.</p></header>
+<body><main><header><div class="brand">WALDMOMENTE</div><h1>Dein <i>Januarwald.</i></h1><p>20 einzelne Waldsticker. Wähle dein Motiv und speichere es als transparentes PNG für deine Story. Helle Schrift für dunkle Fotos, dunkle Schrift für helle.</p></header>
 <div id="tabs" class="tabs"></div><div id="gallery" class="gallery"></div>
 <p class="note">Auf dem iPhone: „Speichern“ oder „PNG öffnen“ wählen. Im Teilen-Menü „Bild sichern“ antippen, sofern verfügbar. Klappt das nicht: „PNG öffnen“, das Bild gedrückt halten und sichern. In Instagram anschließend als Foto-Sticker einfügen.</p>
 <footer>© WALDMOMENTE · <a href="/" target="_top">waldmomente.me</a> · <a href="/impressum.html" target="_top">Impressum</a> · <a href="/datenschutz.html" target="_top">Datenschutz</a></footer></main><div class="toast" id="toast" role="status"></div>
 <script>
 const groups=[["01_Januar_Sprueche", "Januar Sprüche"]];
 const tabs=document.getElementById('tabs'), gallery=document.getElementById('gallery');
-let active=0,blobs=new Map();
-function name(src){const p=src.split('/');return 'WALDMOMENTE_'+p[p.length-2]+'_'+p[p.length-1]}
+const sprueche=[1,3,5,7,9,11,13,15,17,18,19,20];
+let active=0,farbe='hell',blobs=new Map();
+function name(src){const p=src.split('/');return 'WALDMOMENTE_'+p.slice(1).join('_')}
 function nativeSave(src){const a=document.createElement('a');a.href=src;a.download=name(src);document.body.appendChild(a);a.click();a.remove()}
 function toast(text){const e=document.getElementById('toast');e.textContent=text;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
 async function save(src){let b=blobs.get(src);
@@ -32,9 +33,10 @@ if(b&&navigator.canShare){const f=new File([b],name(src),{type:'image/png'});if(
 nativeSave(src);toast('Dein einzelner PNG-Sticker wird gespeichert.')}
 function render(){tabs.innerHTML='';gallery.innerHTML='';
 if(groups.length>1)groups.forEach((g,i)=>{const button=document.createElement('button');button.textContent=g[1];button.className='tab'+(active===i?' active':'');button.onclick=()=>{active=i;render()};tabs.append(button)});
+[['hell','Helle Schrift'],['dunkel','Dunkle Schrift']].forEach(f=>{const button=document.createElement('button');button.textContent=f[1];button.className='tab'+(farbe===f[0]?' active':'');button.setAttribute('aria-pressed',farbe===f[0]);button.onclick=()=>{farbe=f[0];render()};tabs.append(button)});
 const group=groups[active];
-for(let i=1;i<=20;i++){const src='assets/'+group[0]+'/'+String(i).padStart(2,'0')+'.png';
-const card=document.createElement('article');card.className='sticker'+(group[0]==='03_Waldliebe'?' dark':'');
+for(let i=1;i<=20;i++){const spruch=sprueche.includes(i);const src='assets/'+group[0]+'/'+(spruch?farbe+'/':'')+String(i).padStart(2,'0')+'.png';
+const card=document.createElement('article');card.className='sticker'+(spruch&&farbe==='hell'?' dark':'');
 const img=document.createElement('img');img.src=src;img.alt=group[1]+' '+i;img.loading='lazy';
 const b=document.createElement('button');b.className='save';b.textContent='Sticker speichern';b.onclick=()=>save(src);
 const a=document.createElement('a');a.className='open';a.href=src;a.target='_blank';a.rel='noopener';a.textContent='PNG öffnen';
