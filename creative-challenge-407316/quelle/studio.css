@@ -89,3 +89,5 @@ body{font-variant-numeric:lining-nums}@media(max-width:760px){.builder-preview{w
 .count-pick{background:#e6ecdf;border:1px solid #d3ddc9;border-radius:8px;padding:18px;margin:14px 0 18px}.count-pick>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.count-pick button{width:42px;height:42px;border-radius:50%;border:1px solid #9fae97;background:#fffefa;color:#1e2e24;font:inherit;font-size:1rem;cursor:pointer}.count-pick button:hover{border-color:#1e2e24}.count-pick button.active{background:#1e2e24;border-color:#1e2e24;color:#f0ece2}
 .example-note{margin-top:16px}
 .lesson-text>*+*{margin-top:14px}.lesson-text>h3{font-size:1.4rem}.lesson-text>*+h3{margin-top:24px}.lesson-text>h3+*{margin-top:8px}.lesson-text ol{margin-bottom:0;padding-left:1.5em;line-height:1.7;color:#4d5a50}.lesson-text li+li{margin-top:6px}
+
+.field-hint{font-size:.88rem;color:#59645b;margin:0 0 8px}
