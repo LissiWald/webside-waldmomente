@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,type ReactNode} from "react";
 import {days} from "./curriculum";
 import Toolbox from "./toolbox";
 import {veils,type TemplateStyle} from "./template-composer";
@@ -8,6 +8,18 @@ type Tool="basics"|"hooks"|"story"|"builder"|"check";
 const blank=(day:number):Entry=>({day,completed:false,answer:"",notes:""});
 const inApp=/Instagram|FBAN|FBAV/.test(navigator.userAgent);
 const styles=[{key:"serif",name:"Klassisch & editorial",className:"serif",description:"Kräftige Serifenschrift, mittiger Satz, viel Weißraum. Für klare Beobachtungen und starke Aussagen.",tip:"Schriftvorschlag: Lora Bold oder eine ähnliche Serifenschrift. Haupttext mittig, Accountname klein am Rand.",position:"top"},{key:"handwritten",name:"Persönlich & handschriftlich",className:"handwritten",description:"Lockere Handschrift, Text sitzt tief auf der Seite. Für kleine Geschichten, persönliche Gedanken und Beobachtungen.",tip:"Schriftvorschlag: Shadows Into Light oder eine ähnliche Handschrift. Haupttext links und in der unteren Hälfte.",position:"center"},{key:"modern",name:"Modern & minimal",className:"modern",description:"Schlichte serifenlose Schrift, linksbündig und viel Platz. Für klare, ruhige Informationen.",tip:"Schriftvorschlag: Montserrat Light oder eine ähnliche Sans-Serif. Haupttext links oben, kleine Zeile unten.",position:"bottom"}];
+const bold=(t:string)=>t.split("**").map((x,i)=>i%2?<strong key={i}>{x}</strong>:x);
+/** Zeilen mit „# “ werden Zwischenüberschriften, „1. “ wird eine Liste, alles andere ein Absatz. */
+function LessonText({text}:{text:string}){
+ const out:ReactNode[]=[],lines=text.split("\n").filter(Boolean);
+ for(let i=0;i<lines.length;i++){
+  const l=lines[i];
+  if(l.startsWith("# "))out.push(<h3 key={i}>{l.slice(2)}</h3>);
+  else if(/^\d+\. /.test(l)){const items=[l];while(/^\d+\. /.test(lines[i+1]||""))items.push(lines[++i]);out.push(<ol key={i}>{items.map(t=><li key={t}>{bold(t.replace(/^\d+\. /,""))}</li>)}</ol>);}
+  else out.push(<p key={i}>{bold(l)}</p>);
+ }
+ return <div className="lesson-text">{out}</div>;
+}
 const prepItems=[
 {title:"Willkommen im Studio",desc:"Wir bauen gemeinsam ein Karussell für deinen eigenen Account. Trag deinen Namen, deinen Account und deine erste Idee ein. Öffne das Studio in Safari oder Chrome und bleib die ganze Woche dabei. Deine Texte sind nur in diesem Browser gespeichert.",button:"Mein Studio öffnen",target:"profile" as Tab},
 {title:"Verstehe das Karussell",desc:"Was sind Hook, Slide, Storytelling, Trigger und Cliffhanger? Wische durch mein Beispiel und sieh, wie die Seiten zusammenarbeiten.",button:"Karussell verstehen",target:"toolbox" as Tab,tool:"basics" as Tool},
@@ -87,9 +99,9 @@ export default function Studio(){
     <div className="lesson-top"><div><div className="eyebrow">{current.phase} · {current.date} · {current.time}</div><h1>{current.title}</h1><p className="lead">{current.subtitle}</p></div>{day<=10&&<div className="lesson-count"><strong>{day-3}</strong><span>von 7 Challenge-Tagen</span></div>}</div>
     <div className="lesson-nav" aria-label="Station wählen">{challengeDays.map((d,i)=><button key={i} title={d.title} className={(i+4===day?"selected ":"")+(entries.some(e=>e.day===i+4&&e.completed)?"finished":"")} onClick={()=>navigate("day",i+4)}>{d.date}</button>)}</div>
     <div className="lesson-layout"><div className="lesson-main">
-     <section className="card lesson-card"><div className="eyebrow">Verstehen</div><h2>Darum geht es heute.</h2><p>{current.explanation}</p></section>
-     <section className="card example-card"><div className="eyebrow">Mein Beispiel · Lissi</div><h2>So würde ich es machen.</h2><p className="pre">{current.example}</p></section>
-     <section className="card lesson-card"><div className="eyebrow">Deine Aufgabe</div><h2>Jetzt bist du dran.</h2>{current.task.split("\n\n").map((t,i)=><p key={i} style={i?{marginTop:14}:undefined}>{t}</p>)}<div className="hint">{current.hint}</div></section>
+     <section className="card lesson-card"><div className="eyebrow">Verstehen</div><h2>Darum geht es heute.</h2><LessonText text={current.explanation}/></section>
+     <section className="card example-card">{current.exampleTitle?<><div className="eyebrow">Beispiel</div><h2>{current.exampleTitle}</h2><LessonText text={current.example}/></>:<><div className="eyebrow">Mein Beispiel · Lissi</div><h2>So würde ich es machen.</h2><p className="pre">{current.example}</p></>}</section>
+     <section className="card lesson-card"><div className="eyebrow">Deine Aufgabe</div><h2>Jetzt bist du dran.</h2><LessonText text={current.task}/><div className="hint">{current.hint}</div></section>
     </div><aside className="result-card"><div className="eyebrow">Heute entsteht</div><h3>{current.result}</h3><div className="thin-rule"/><div className="mini-status"><span className={"status-circle "+(draft.completed?"done":"")}>{draft.completed?"✓":""}</span>{draft.completed?"Abgeschlossen":"In Arbeit"}</div><p>Deine Antworten bleiben auf diesem Gerät. Lissi sieht sie erst, wenn du sie ihr schickst.</p>{day>=4&&day<=10&&<button className="btn primary-light small" onClick={()=>day===8?navigate("materials"):openTool(day===6?"hooks":day===7?"story":day===10?"check":"builder")}>Passendes Werkzeug öffnen</button>}</aside></div>
     <section className="card workbook"><div className="eyebrow">Dein Arbeitsblatt</div><h2>Deine Ideen und Antworten</h2><label htmlFor="answer">Antwort auf die Aufgabe</label><textarea id="answer" rows={6} placeholder={current.prompt} value={draft.answer} onChange={e=>updateDraft({answer:e.target.value})} maxLength={8000}/><label htmlFor="notes">Eigene Notizen, Fragen oder Links</label><textarea id="notes" rows={4} placeholder="Was möchtest du für später festhalten?" value={draft.notes} onChange={e=>updateDraft({notes:e.target.value})} maxLength={8000}/><div className="workbook-bottom"><label className="check-label"><input type="checkbox" checked={draft.completed} onChange={()=>updateDraft({completed:!draft.completed})}/><span>{current.check}</span></label></div><p className="save-info">{draft.updatedAt?"Automatisch gespeichert am "+readableDate(draft.updatedAt)+".":"Was du schreibst, wird automatisch gespeichert."}</p></section>
     {handIn[day]&&<section className="card hand-in"><div className="eyebrow">{current.date} an Lissi schicken</div><h2>Zeig mir, was heute entstanden ist.</h2><p>{handIn[day]} Die Datei geht an <a href={mailLink}>info@waldmomente.me</a>.</p><button className="btn" onClick={()=>send(day)}>{current.date} an Lissi schicken</button></section>}
